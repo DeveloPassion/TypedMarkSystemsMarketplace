@@ -23,7 +23,14 @@ if (root && list && output && name) {
         const good = validName(name.value)
         name.setAttribute('aria-invalid', String(!good))
         if (error) error.textContent = good ? '' : (root.dataset['nameError'] ?? '')
-        if (need) need.hidden = chosen.length >= 2
+        // The text enters a live region, so a screen reader says it.
+        if (need) need.replaceChildren()
+        if (need && chosen.length < 2) {
+            const note = document.createElement('p')
+            note.className = 'note'
+            note.textContent = need.dataset['text'] ?? ''
+            need.append(note)
+        }
         // Old commands never stay beside a new selection.
         const ready = good && chosen.length >= 2
         if (commands) commands.hidden = !ready

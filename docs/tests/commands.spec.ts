@@ -4,6 +4,7 @@ import { expect, test } from 'bun:test'
 import { existsSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import together from '../.generated/combine.json'
 import systems from '../.generated/systems.json'
 import { combineCommands, installCommands } from '../src/lib/commands.ts'
 
@@ -28,6 +29,7 @@ test.concurrent.each(systems)('the install commands of $name', async (system) =>
     await runAll(installCommands(system, system.specification, system.views[0]?.id), `my-${system.slug}`)
 })
 
-test.concurrent('the commands of the Combine page', async () => {
-    await runAll(combineCommands(systems, systems[0]?.specification ?? '', 'my-notes'), 'my-notes')
+const start = systems.filter(({ slug }) => (together as readonly string[]).includes(slug))
+test.concurrent.skipIf(start.length < 2)('the commands that the Combine page starts with', async () => {
+    await runAll(combineCommands(start, systems[0]?.specification ?? '', 'my-notes'), 'my-notes')
 })

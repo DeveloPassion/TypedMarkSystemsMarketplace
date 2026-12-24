@@ -10,6 +10,7 @@ it. The system needs:
   and `license`;
 - a tag for the release, because a branch changes;
 - no findings when the reference tooling validates it as a system definition;
+- no symbolic links and no submodules;
 - sample notes with invented people and no private data;
 - content that you have the right to publish under the license you name.
 
@@ -18,10 +19,10 @@ Then:
 1. Validate your system folder:
 
    ```sh
-   git clone https://github.com/DeveloPassion/TypedMark
-   git clone --depth 1 --branch 0.1.0 https://github.com/DeveloPassion/TypedMarkSpecification
-   bun install --cwd TypedMark --frozen-lockfile
-   bun TypedMark/src/cli.ts validate my-system --schemas TypedMarkSpecification/schema/json-schema --mode system_definition
+   git clone https://github.com/DeveloPassion/TypedMark _tooling
+   git clone --depth 1 --branch 0.1.0 https://github.com/DeveloPassion/TypedMarkSpecification _specification
+   bun install --cwd _tooling --frozen-lockfile
+   bun _tooling/src/cli.ts validate my-system --schemas _specification/schema/json-schema --mode system_definition
    ```
 
 2. Push a tag to your repository, for example `my-system-1.0.0`.

@@ -41,7 +41,7 @@ export const COPY = {
     system: {
         downloadReady: 'Download the collection',
         downloadSource: 'Download the system source',
-        viewSource: 'View on GitHub',
+        viewSource: 'View the repository',
         readyHint: 'To start writing, download the collection: it has the folders and the sample notes. To change the system, or to build the collection with the tooling, download the source.',
         version: 'Version',
         license: 'License',
@@ -86,7 +86,7 @@ export const COPY = {
         copy: 'Copy the commands',
         copied: 'Copied',
         copyFailed: 'Your browser blocked the copy. Select the commands and copy them yourself.',
-        noScript: 'Turn on JavaScript to get the commands for your own selection. These commands combine every system of the catalog.'
+        noScript: 'Turn on JavaScript to get the commands for your own selection. These commands combine systems from the catalog that work together.'
     },
     propose: {
         title: 'Propose a system',

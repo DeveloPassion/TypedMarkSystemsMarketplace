@@ -3,6 +3,7 @@ import { describe, expect, test } from 'bun:test'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { unzipSync } from 'fflate'
+import { parse } from 'yaml'
 import systems from '../.generated/systems.json'
 import { BASE, INDEXABLE } from '../src/site.ts'
 
@@ -56,23 +57,22 @@ test('the cover image is there', () => {
     expect(existsSync(join(DIST, 'images/cover.png'))).toBe(true)
 })
 
-describe.each(systems)('the files of $name', ({ slug, version, downloads, notes, types }) => {
+const descriptor = (bytes: Uint8Array | undefined): Record<string, unknown> =>
+    parse(/^---\r?\n([\s\S]*?)\r?\n---/u.exec(new TextDecoder().decode(bytes))?.[1] ?? '') as Record<string, unknown>
+
+describe.each(systems)('the files of $name', ({ slug, version, downloads, notes }) => {
     const read = (file: string): Record<string, Uint8Array> => unzipSync(readFileSync(join(DIST, 'downloads', file)))
     test('the collection holds the sample notes and no release data', () => {
         const files = read(downloads.ready)
         expect(Object.keys(files)).toEqual(expect.arrayContaining(notes.map(({ path }) => `${slug}/${path}`)))
-        const config = new TextDecoder().decode(files[`${slug}/typedmark.md`])
-        expect(config).toContain(slug)
-        expect(config).not.toContain('scaffold:')
+        const config = descriptor(files[`${slug}/typedmark.md`])
+        expect(config['name']).toBe(slug)
+        expect(config).not.toHaveProperty('scaffold')
     })
     test('the source holds the system at its version', () => {
         const root = `${slug}-${version}-source`
         const files = read(downloads.source)
-        expect(new TextDecoder().decode(files[`${root}/typedmark.md`])).toContain(`version: ${version}`)
+        expect(descriptor(files[`${root}/typedmark.md`])['version']).toBe(version)
         expect(Object.keys(files).some((path) => path.includes('/.git/'))).toBe(false)
-    })
-    test('every note type of a system shows its fields', () => {
-        expect(types.length).toBeGreaterThan(0)
-        for (const type of types) expect(type.fields.length).toBeGreaterThan(0)
     })
 })

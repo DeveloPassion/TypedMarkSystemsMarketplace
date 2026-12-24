@@ -1,7 +1,7 @@
 ---
 import Commands from '../components/Commands.astro'
 import { COPY, fill } from '../copy.ts'
-import { SYSTEMS } from '../data.ts'
+import { SYSTEMS, TOGETHER } from '../data.ts'
 import Base from '../layouts/Base.astro'
 import { combineCommands } from '../lib/commands.ts'
 
@@ -25,7 +25,7 @@ const sources = SYSTEMS.map(({ slug, label, repository, ref, path }) => ({ slug,
                     <ol class="choices">
                         {SYSTEMS.map((system) => (
                             <li data-slug={system.slug}>
-                                <label><input type="checkbox" value={system.slug} checked /><span><strong>{system.label}</strong><span class="small muted">{system.description}</span></span></label>
+                                <label><input type="checkbox" value={system.slug} checked={TOGETHER.includes(system)} /><span><strong>{system.label}</strong><span class="small muted">{system.description}</span></span></label>
                                 <span class="moves">
                                     <button class="button-quiet button-icon" type="button" data-move="-1" aria-label={fill(text.moveUp, { system: system.label })}>↑</button>
                                     <button class="button-quiet button-icon" type="button" data-move="1" aria-label={fill(text.moveDown, { system: system.label })}>↓</button>
@@ -43,8 +43,8 @@ const sources = SYSTEMS.map(({ slug, label, repository, ref, path }) => ({ slug,
             <div class="output">
                 <h2 class="display">{text.commandsTitle}</h2>
                 <noscript><p class="note">{text.noScript}</p></noscript>
-                <p class="note" data-need hidden>{text.needTwo}</p>
-                {sources.length > 1 && <Commands id="combine-commands" label={text.commandsTitle} text={combineCommands(sources, specification, name)} />}
+                <div role="status" data-need data-text={text.needTwo}></div>
+                {TOGETHER.length > 1 && <Commands id="combine-commands" label={text.commandsTitle} text={combineCommands(TOGETHER, specification, name)} />}
             </div>
         </div>
     </section>

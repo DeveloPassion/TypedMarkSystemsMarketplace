@@ -5,7 +5,9 @@
 
 export const TOOLING_REPOSITORY = 'https://github.com/DeveloPassion/TypedMark'
 export const SPECIFICATION_REPOSITORY = 'https://github.com/DeveloPassion/TypedMarkSpecification'
-const SCHEMAS = 'TypedMarkSpecification/schema/json-schema'
+// The clones start with `_`: the name of a collection cannot, so it never meets one of them.
+const CLI = 'bun _tooling/src/cli.ts'
+const SCHEMAS = '_specification/schema/json-schema'
 
 export interface SystemSource {
     readonly slug: string
@@ -23,30 +25,35 @@ export function validName(name: string): boolean {
 
 const quote = (value: string): string => (/^[\w@./:-]+$/u.test(value) ? value : `"${value}"`)
 
-/** The folder that holds the clone of a system; it never hides the tooling or the collection. */
-const cloneFolder = (system: SystemSource): string => `system-${system.slug}`
+const cloneFolder = (system: SystemSource): string => `_system-${system.slug}`
 const systemFolder = (system: SystemSource): string =>
     quote(system.path === '' ? cloneFolder(system) : `${cloneFolder(system)}/${system.path}`)
 
-function setup(systems: readonly SystemSource[], specification: string): string[] {
-    return [
-        `git clone ${TOOLING_REPOSITORY}`,
-        `git clone --depth 1 --branch ${specification} ${SPECIFICATION_REPOSITORY}`,
-        ...systems.map((system) => `git clone --depth 1 --branch ${system.ref} ${system.repository} ${cloneFolder(system)}`),
-        'bun install --cwd TypedMark --frozen-lockfile'
-    ]
-}
+const tools = (specification: string): string[] => [
+    `git clone ${TOOLING_REPOSITORY} _tooling`,
+    `git clone --depth 1 --branch ${specification} ${SPECIFICATION_REPOSITORY} _specification`,
+    'bun install --cwd _tooling --frozen-lockfile'
+]
 
-const validate = (name: string): string => `bun TypedMark/src/cli.ts validate ${name} --schemas ${SCHEMAS}`
+/** `git clone --branch` prefers a branch with the name of the tag; the checks of the catalog read the tag. */
+const fetchSystem = (system: SystemSource): string[] => [
+    `git init --quiet ${cloneFolder(system)}`,
+    `git -C ${cloneFolder(system)} fetch --quiet --depth 1 ${system.repository} refs/tags/${system.ref}`,
+    `git -C ${cloneFolder(system)} checkout --quiet FETCH_HEAD`
+]
+
+const setup = (systems: readonly SystemSource[], specification: string): string[] => [...tools(specification), ...systems.flatMap(fetchSystem)]
+
+const validate = (name: string): string => `${CLI} validate ${name} --schemas ${SCHEMAS}`
 
 /** Creates a collection from one system, validates it and prints a view. */
 export function installCommands(system: SystemSource, specification: string, view: string | undefined): string {
     const name = `my-${system.slug}`
     return [
         ...setup([system], specification),
-        `bun TypedMark/src/cli.ts instantiate ${systemFolder(system)} ${name} --name ${name} --schemas ${SCHEMAS}`,
+        `${CLI} instantiate ${systemFolder(system)} ${name} --name ${name} --schemas ${SCHEMAS}`,
         validate(name),
-        ...(view === undefined ? [] : [`bun TypedMark/src/cli.ts view ${name} ${view} --schemas ${SCHEMAS}`])
+        ...(view === undefined ? [] : [`${CLI} view ${name} ${view} --schemas ${SCHEMAS}`])
     ].join('\n')
 }
 
@@ -54,11 +61,12 @@ export function installCommands(system: SystemSource, specification: string, vie
 export function combineCommands(systems: readonly SystemSource[], specification: string, name: string): string {
     if (systems.length < 2) throw new Error('A combination needs at least two systems')
     if (!validName(name)) throw new Error(`Not a collection name: ${name}`)
-    const labels = systems.map((system) => system.label.replace(/["`$\\!]/gu, '')).join(', ')
+    // Only letters, digits and plain signs: PowerShell also ends a string at a curly quote.
+    const labels = systems.map((system) => system.label.replace(/[^\p{L}\p{N} .,()-]/gu, '')).join(', ')
     const sources = systems.map((system) => `--source ${systemFolder(system)}`).join(' ')
     return [
         ...setup(systems, specification),
-        `bun TypedMark/src/cli.ts compose ${name} --name ${name} --description "Combines: ${labels}" ${sources} --schemas ${SCHEMAS}`,
+        `${CLI} compose ${name} --name ${name} --description "Combines: ${labels}" ${sources} --schemas ${SCHEMAS}`,
         validate(name)
     ].join('\n')
 }
@@ -66,9 +74,7 @@ export function combineCommands(systems: readonly SystemSource[], specification:
 /** The check of a system folder, for the page about proposals. */
 export function checkCommands(specification: string): string {
     return [
-        `git clone ${TOOLING_REPOSITORY}`,
-        `git clone --depth 1 --branch ${specification} ${SPECIFICATION_REPOSITORY}`,
-        'bun install --cwd TypedMark --frozen-lockfile',
-        `bun TypedMark/src/cli.ts validate my-system --schemas ${SCHEMAS} --mode system_definition`
+        ...tools(specification),
+        `${CLI} validate my-system --schemas ${SCHEMAS} --mode system_definition`
     ].join('\n')
 }

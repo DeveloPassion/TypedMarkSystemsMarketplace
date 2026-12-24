@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { bySystem, descriptorFindings, policyFindings, slugOf, type Catalog, type CatalogEntry } from './catalog.ts'
+import { bySystem, descriptorFindings, policyFindings, slugOf, sourceLink, type Catalog, type CatalogEntry } from './catalog.ts'
 
 const entry = (change: Partial<CatalogEntry> = {}): CatalogEntry => ({
     name: '@acme/notes',
@@ -34,10 +34,22 @@ describe('policy', () => {
 })
 
 test('an entry must repeat what the system says', () => {
-    const system = { name: '@acme/notes', version: '1.0.0', label: 'Notes', publisher: { name: 'Acme' } }
+    const system = { name: '@acme/notes', version: '1.0.0', label: 'Notes', description: 'Notes.', license: 'MIT', publisher: { name: 'Acme' } }
     expect(descriptorFindings(entry({ label: 'Notes', publisher: { name: 'Acme' } }), system)).toEqual([])
     expect(descriptorFindings(entry({ label: 'Other' }), system)).toHaveLength(1)
     expect(descriptorFindings(entry({ version: '2.0.0' }), system)).toHaveLength(1)
+})
+
+test('a system must say what the catalog shows', () => {
+    expect(descriptorFindings(entry(), { name: '@acme/notes', version: '1.0.0' })).toHaveLength(4)
+})
+
+test.each([
+    ['https://github.com/a/b.git', 'https://github.com/a/b/tree/1.0.0/my%20systems/m'],
+    ['https://codeberg.org/a/b', 'https://codeberg.org/a/b/src/tag/1.0.0/my%20systems/m'],
+    ['https://git.example.com/a/b', 'https://git.example.com/a/b']
+])('links to the source at %s', (repository, link) => {
+    expect(sourceLink(entry({ source: { repository, ref: '1.0.0', path: 'my systems/m' } }))).toBe(link)
 })
 
 test('the newest release comes first, by version and not by text', () => {

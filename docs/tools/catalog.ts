@@ -67,6 +67,9 @@ export function policyFindings(catalog: Catalog): string[] {
 export function descriptorFindings(entry: CatalogEntry, descriptor: Readonly<Record<string, unknown>>): string[] {
     const release = `${entry.name}@${entry.version}`
     const findings: string[] = []
+    for (const key of ['label', 'description', 'publisher', 'license']) {
+        if (descriptor[key] === undefined) findings.push(`${release}: typedmark.md needs ${key} (CONTRIBUTING.md)`)
+    }
     for (const key of ['name', 'version', 'label', 'description', 'keywords', 'audiences', 'publisher', 'license'] as const) {
         if (key !== 'name' && key !== 'version' && entry[key] === undefined) continue
         if (!Bun.deepEquals(entry[key], descriptor[key])) {
@@ -74,6 +77,15 @@ export function descriptorFindings(entry: CatalogEntry, descriptor: Readonly<Rec
         }
     }
     return findings
+}
+
+/** The page of a release at its host; the repository itself for a host whose addresses are not known. */
+export function sourceLink({ source }: CatalogEntry): string {
+    const repository = (source.repository ?? '').replace(/\.git$/u, '')
+    const path = source.path === undefined ? '' : `/${source.path.split('/').map(encodeURIComponent).join('/')}`
+    const tree: Readonly<Record<string, string>> = { 'github.com': 'tree', 'gitlab.com': '-/tree', 'codeberg.org': 'src/tag' }
+    const folder = tree[new URL(repository).hostname]
+    return folder === undefined ? repository : `${repository}/${folder}/${source.ref ?? ''}${path}`
 }
 
 /** The releases of each system, the newest first; systems keep the order of the catalog. */
