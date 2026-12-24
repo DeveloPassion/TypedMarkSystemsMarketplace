@@ -1,0 +1,13 @@
+{
+    "extends": "astro/tsconfigs/strictest",
+    "compilerOptions": {
+        "lib": ["DOM", "DOM.Iterable", "ESNext"],
+        "types": ["bun", "node"],
+        "allowImportingTsExtensions": true,
+        "resolveJsonModule": true,
+        "skipLibCheck": true,
+        "noEmit": true
+    },
+    "include": [".astro/types.d.ts", "**/*"],
+    "exclude": ["dist", "node_modules", ".cache"]
+}

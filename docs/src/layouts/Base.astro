@@ -1,0 +1,87 @@
+---
+import notoSans from '@fontsource-variable/noto-sans/files/noto-sans-latin-wght-normal.woff2?url'
+import '../styles/global.css'
+import Icon from '../components/Icon.astro'
+import Mark from '../components/Mark.astro'
+import { COPY } from '../copy.ts'
+import { TOOLING_REPOSITORY } from '../lib/commands.ts'
+import { BAR_MEDIA, headScript } from '../lib/theme.ts'
+import { INDEXABLE, ORIGIN, REPOSITORY, to } from '../site.ts'
+import { BAR_COLORS } from '../styles/themes/bar.ts'
+
+interface Props { title: string; description: string; path: string }
+const { title, description, path } = Astro.props
+const address = new URL(to(path), ORIGIN).href
+const cover = new URL(to('/images/cover.png'), ORIGIN).href
+const nav = [
+    { label: COPY.nav.systems, href: to('/#systems'), here: path.startsWith('/systems/') },
+    { label: COPY.nav.combine, href: to('/combine/'), here: path === '/combine/' },
+    { label: COPY.nav.propose, href: to('/propose/'), here: path === '/propose/' }
+]
+const project = [
+    { label: COPY.footer.specification, href: 'https://developassion.github.io/TypedMarkSpecification/' },
+    { label: COPY.footer.tooling, href: TOOLING_REPOSITORY },
+    { label: COPY.footer.source, href: REPOSITORY },
+    { label: COPY.footer.catalog, href: `${REPOSITORY}/blob/main/marketplace.json` },
+    { label: COPY.footer.license, href: `${REPOSITORY}/blob/main/LICENSE` }
+]
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{`${title} | ${COPY.siteName}`}</title>
+        <meta name="description" content={description} />
+        {!INDEXABLE && <meta name="robots" content="noindex" />}
+        <link rel="canonical" href={address} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={COPY.siteName} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={address} />
+        <meta property="og:image" content={cover} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={COPY.siteName} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="theme-color" content={BAR_COLORS.dark} media={BAR_MEDIA.dark} data-mode="dark" />
+        <meta name="theme-color" content={BAR_COLORS.light} media={BAR_MEDIA.light} data-mode="light" />
+        <link rel="icon" href={to('/favicon.svg')} type="image/svg+xml" />
+        <link rel="preload" href={notoSans} as="font" type="font/woff2" crossorigin />
+        <script is:inline set:html={headScript} />
+    </head>
+    <body>
+        <a class="skip-link" href="#content">{COPY.skip}</a>
+        <header class="site-header">
+            <div class="header-row">
+                <a class="brand" href={to('/')} aria-current={path === '/' ? 'page' : undefined}><Mark /><span class="display">{COPY.siteName}</span></a>
+                <nav class="nav" aria-label={COPY.nav.label}>
+                    <ul>{nav.map((item) => <li><a href={item.href} aria-current={item.here ? 'page' : undefined}>{item.label}</a></li>)}</ul>
+                </nav>
+                <div class="controls">
+                    <button class="button-quiet button-icon" type="button" data-mode-switch data-needs-js data-to-light={COPY.nav.toLight} data-to-dark={COPY.nav.toDark} aria-label={COPY.nav.toLight}><Icon name="sun" /><Icon name="moon" /></button>
+                    <button class="button-quiet button-icon phone" type="button" data-menu-button aria-expanded="false" aria-controls="menu-panel" aria-label={COPY.nav.menu}><Icon name="menu" /></button>
+                </div>
+            </div>
+            <div class="menu-panel" id="menu-panel" data-menu-panel>
+                <nav aria-label={COPY.nav.menu}>{nav.map((item) => <a class="menu-item" href={item.href} aria-current={item.here ? 'page' : undefined}>{item.label}</a>)}</nav>
+            </div>
+        </header>
+        <main id="content"><slot /></main>
+        <footer class="site-footer">
+            <div class="wrap footer-top">
+                <div class="footer-brand">
+                    <a class="brand" href={to('/')}><Mark /><span class="display">{COPY.siteName}</span></a>
+                    <p>{COPY.footer.line}</p>
+                </div>
+                <div class="footer-groups">
+                    <div><h2>{COPY.footer.site}</h2><ul>{nav.map((item) => <li><a class="footer-link" href={item.href}>{item.label}</a></li>)}</ul></div>
+                    <div><h2>{COPY.footer.project}</h2><ul>{project.map((item) => <li><a class="footer-link" href={item.href}>{item.label}</a></li>)}<li><a class="footer-link" href="https://developassion.be/">DeveloPassion</a></li></ul></div>
+                </div>
+            </div>
+        </footer>
+        <script>import '../scripts/controls.ts'</script>
+    </body>
+</html>

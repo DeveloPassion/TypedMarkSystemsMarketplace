@@ -1,0 +1,87 @@
+---
+import Commands from '../../components/Commands.astro'
+import ViewTable from '../../components/ViewTable.astro'
+import { COPY, fill } from '../../copy.ts'
+import { SYSTEMS, systemPath } from '../../data.ts'
+import Base from '../../layouts/Base.astro'
+import { installCommands } from '../../lib/commands.ts'
+import type { SystemPage } from '../../lib/systems.ts'
+import { to } from '../../site.ts'
+
+export function getStaticPaths() {
+    return SYSTEMS.map((system) => ({ params: { slug: system.slug }, props: { system } }))
+}
+interface Props { system: SystemPage }
+const { system } = Astro.props
+const text = COPY.system
+const facts = [
+    [text.version, system.version],
+    [text.specification, `TypedMark ${system.specification}`],
+    [text.license, system.license],
+    [text.publisher, system.publisher],
+    [text.audiences, system.audiences.join(', ')],
+    [text.keywords, system.keywords.join(', ')]
+].filter((fact): fact is [string, string] => fact[1] !== undefined && fact[1] !== '')
+---
+
+<Base title={system.label} description={system.description} path={systemPath(system.slug)}>
+    <div class="wrap page-head">
+        <h1 class="display">{system.label}</h1>
+        <p class="lead">{system.description}</p>
+        <div class="actions">
+            <a class="button" href={to(`/downloads/${system.downloads.ready}`)} download>{text.downloadReady}</a>
+            <a class="button-quiet" href={to(`/downloads/${system.downloads.source}`)} download>{text.downloadSource}</a>
+            <a class="button-quiet" href={system.releases[0]?.href}>{text.viewSource}</a>
+        </div>
+        <p class="small muted hint">{text.readyHint}</p>
+        <dl class="facts">{facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+    </div>
+    <section class="section">
+        <div class="wrap">
+            <header class="section-head"><h2 class="display">{text.typesTitle}</h2><p>{text.typesLead}</p></header>
+            <div class="stack">
+                {system.types.map((type) => (
+                    <article class="card">
+                        <h3>{type.label}</h3>
+                        {type.description !== undefined && <p>{type.description}</p>}
+                        <p class="small">{text.storedAs} <code>{type.storedAs}</code>{type.sections.length > 0 && <>. {text.sections}: {type.sections.join(', ')}</>}</p>
+                        <div class="scroll" tabindex="0" role="region" aria-label={`${type.label}: ${text.field}`}>
+                            <table>
+                                <thead><tr><th scope="col">{text.field}</th><th scope="col">{text.type}</th><th scope="col">{text.required}</th><th scope="col">{text.values}</th></tr></thead>
+                                <tbody>{type.fields.map((field) => <tr><th scope="row"><code>{field.name}</code></th><td>{field.type}</td><td>{field.required ? text.yes : text.no}</td><td>{field.values.join(', ')}</td></tr>)}</tbody>
+                            </table>
+                        </div>
+                    </article>
+                ))}
+            </div>
+        </div>
+    </section>
+    {system.views.length > 0 && (
+        <section class="section section-flush">
+            <div class="wrap">
+                <header class="section-head"><h2 class="display">{text.viewsTitle}</h2><p>{text.viewsLead}</p></header>
+                <div class="views">{system.views.map((view) => <ViewTable view={view} />)}</div>
+            </div>
+        </section>
+    )}
+    {system.notes.length > 0 && (
+        <section class="section section-flush">
+            <div class="wrap">
+                <header class="section-head"><h2 class="display">{text.notesTitle}</h2><p>{text.notesLead}</p></header>
+                <div class="notes">{system.notes.map((note) => <details><summary>{note.path}</summary><pre tabindex="0" role="region" aria-label={note.path}>{note.text.trim()}</pre></details>)}</div>
+            </div>
+        </section>
+    )}
+    <section class="section section-flush">
+        <div class="wrap">
+            <header class="section-head"><h2 class="display">{text.installTitle}</h2><p>{text.installLead}</p></header>
+            <Commands id="install" label={text.installTitle} text={installCommands(system, system.specification, system.views[0]?.id)} />
+        </div>
+    </section>
+    <section class="section section-flush">
+        <div class="wrap">
+            <header class="section-head"><h2 class="display">{text.releasesTitle}</h2></header>
+            <ul class="row-links">{system.releases.map((release) => <li><a class="link" href={release.href}>{fill(text.releaseSource, { version: release.version })}</a></li>)}</ul>
+        </div>
+    </section>
+</Base>

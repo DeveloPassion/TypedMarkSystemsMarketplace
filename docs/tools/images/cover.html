@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- The cover image of the site. `bun tools/images/cover.ts` renders it to public/images/cover.png. -->
+<html lang="en">
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Noto;src:url(../../node_modules/@fontsource-variable/noto-sans/files/noto-sans-latin-wght-normal.woff2);font-weight:100 900}
+*{margin:0;box-sizing:border-box}
+body{width:1200px;height:630px;overflow:hidden;position:relative;font-family:Noto,sans-serif;color:#f3f4fb;
+background:radial-gradient(520px 420px at 100% 100%,rgb(229 0 125/.3),transparent),radial-gradient(760px 560px at 30% 45%,#3b2470,transparent),#151a2c}
+#cells{position:absolute;inset:0}
+.mark{position:absolute;left:88px;top:120px;width:176px;fill:#3ecbcc}
+h1{position:absolute;left:84px;top:330px;font-size:84px;font-weight:800;letter-spacing:-.04em;line-height:1.05}
+p{position:absolute;left:88px;top:448px;font-size:32px;color:#c9cce0}
+</style>
+<svg id="cells" viewBox="0 0 1200 630"></svg>
+<svg class="mark" viewBox="4 4 56 56"><path fill-rule="evenodd"/></svg>
+<h1>TypedMark Systems</h1>
+<p>Note systems in plain Markdown</p>
+<script>
+document.querySelector('.mark path').setAttribute('d', window.MARK ?? '')
+// A field of cells that grows toward the right edge: systems that fit together.
+const r=44,w=r*1.5+7,h=r*Math.sqrt(3)+7;let out=''
+for(let c=0;c<9;c++)for(let l=-1;l<9;l++){
+  const x=640+c*w,y=l*h+(c%2?h/2:0),near=Math.max(0,(c-1)/7),seed=(c*7+l*13+40)%11
+  const p=[0,1,2,3,4,5].map(i=>`${x+r*Math.cos(i*Math.PI/3)},${y+r*Math.sin(i*Math.PI/3)}`).join(' ')
+  const fill=seed===3?'#3ecbcc':seed===6?'#a78bfa':'none'
+  out+=`<polygon points="${p}" fill="${fill}" fill-opacity="${.22*near}" stroke="#a78bfa" stroke-opacity="${.5*near}" stroke-width="2" stroke-linejoin="round"/>`}
+document.getElementById('cells').innerHTML=out
+</script>
+</html>

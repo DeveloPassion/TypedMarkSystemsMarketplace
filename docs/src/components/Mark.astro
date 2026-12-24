@@ -1,0 +1,9 @@
+---
+// The mark of the site, drawn in the brand token. Its path comes from `public/favicon.svg`.
+import favicon from '../../public/favicon.svg?raw'
+
+const path = /<path [^>]*\bd="([^"]+)"/u.exec(favicon)?.[1]
+if (path === undefined) throw new Error('public/favicon.svg has no mark')
+---
+
+<svg viewBox="3 3 58 58" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d={path}></path></svg>

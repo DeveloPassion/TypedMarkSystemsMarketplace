@@ -1,0 +1,52 @@
+---
+import Commands from '../components/Commands.astro'
+import { COPY, fill } from '../copy.ts'
+import { SYSTEMS } from '../data.ts'
+import Base from '../layouts/Base.astro'
+import { combineCommands } from '../lib/commands.ts'
+
+const text = COPY.combine
+const name = 'my-notes'
+const specification = SYSTEMS.map((system) => system.specification).sort(new Intl.Collator('en', { numeric: true }).compare).at(-1) ?? '0.1.0'
+const sources = SYSTEMS.map(({ slug, label, repository, ref, path }) => ({ slug, label, repository, ref, path }))
+---
+
+<Base title={text.title} description={text.description} path="/combine/">
+    <div class="wrap page-head">
+        <h1 class="display">{text.title}</h1>
+        <p class="lead">{text.lead}</p>
+    </div>
+    <section class="section section-tight">
+        <div class="wrap combine" data-combine data-specification={specification} data-systems={JSON.stringify(sources)} data-moved={text.moved} data-name-error={text.nameError}>
+            <form data-needs-js>
+                <fieldset>
+                    <legend class="display">{text.chooseTitle}</legend>
+                    <p class="muted" id="order-hint">{text.order}</p>
+                    <ol class="choices">
+                        {SYSTEMS.map((system) => (
+                            <li data-slug={system.slug}>
+                                <label><input type="checkbox" value={system.slug} checked /><span><strong>{system.label}</strong><span class="small muted">{system.description}</span></span></label>
+                                <span class="moves">
+                                    <button class="button-quiet button-icon" type="button" data-move="-1" aria-label={fill(text.moveUp, { system: system.label })}>↑</button>
+                                    <button class="button-quiet button-icon" type="button" data-move="1" aria-label={fill(text.moveDown, { system: system.label })}>↓</button>
+                                </span>
+                            </li>
+                        ))}
+                    </ol>
+                    <p class="sr-only" role="status" data-order-status></p>
+                </fieldset>
+                <label class="name" for="collection-name">{text.nameLabel}</label>
+                <input class="field" id="collection-name" value={name} spellcheck="false" autocapitalize="none" autocomplete="off" maxlength="100" aria-describedby="name-hint name-error" />
+                <p class="small muted" id="name-hint">{text.nameHint}</p>
+                <p class="small error" id="name-error" role="alert"></p>
+            </form>
+            <div class="output">
+                <h2 class="display">{text.commandsTitle}</h2>
+                <noscript><p class="note">{text.noScript}</p></noscript>
+                <p class="note" data-need hidden>{text.needTwo}</p>
+                {sources.length > 1 && <Commands id="combine-commands" label={text.commandsTitle} text={combineCommands(sources, specification, name)} />}
+            </div>
+        </div>
+    </section>
+    <script>import '../scripts/combine.ts'</script>
+</Base>

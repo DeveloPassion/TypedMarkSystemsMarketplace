@@ -1,0 +1,353 @@
+/* The parts that developassion.be does not have. Tokens only. */
+@layer site {
+    code,
+    pre {
+        font-family: var(--font-code);
+        font-size: 0.875rem;
+    }
+    pre {
+        margin: 0;
+        padding: 1rem 1.25rem;
+        overflow-x: auto;
+        border: 1px solid var(--border);
+        border-radius: var(--r-control);
+        background: var(--well);
+        line-height: 1.6;
+    }
+    p code,
+    li code {
+        overflow-wrap: anywhere;
+    }
+    /* Three links fit in the header row from 60rem; the menu takes over below. */
+    @media (min-width: 60rem) {
+        .nav {
+            display: block;
+        }
+        .controls .phone,
+        .site-header .menu-panel {
+            display: none;
+        }
+    }
+    .section-flush {
+        padding-top: 0;
+    }
+    .section-tight {
+        padding-top: 1.5rem;
+    }
+    .hero-grid > * {
+        min-width: 0;
+    }
+    @media (min-width: 60rem) {
+        .hero-grid {
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        }
+    }
+    .sample {
+        max-width: 34rem;
+        justify-self: stretch;
+        order: 0;
+    }
+    .sample-file {
+        position: relative;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--r-card);
+        background: var(--card-fill);
+        box-shadow: var(--shadow-raised);
+        overflow: hidden;
+    }
+    .sample-path {
+        padding: 0.75rem 1.25rem;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+    .sample pre {
+        max-height: 24rem;
+        overflow: auto;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        font-size: 0.8125rem;
+    }
+    .sample figcaption {
+        position: relative;
+        margin-top: 1rem;
+    }
+    .system-card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    .system-card .chips {
+        margin-top: auto;
+        padding-top: 0.75rem;
+    }
+    .version {
+        text-transform: none;
+    }
+    .group + .group {
+        margin-top: 4rem;
+    }
+    /* One card in each group: the two groups share a row, and their cards line up. */
+    @media (min-width: 60rem) {
+        .side-by-side {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-rows: auto 1fr;
+            column-gap: 2rem;
+        }
+        .side-by-side .group {
+            display: grid;
+            grid-row: span 2;
+            grid-template-rows: subgrid;
+        }
+        .side-by-side .group + .group {
+            margin-top: 0;
+        }
+        .side-by-side .cols-2 {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+    .steps {
+        counter-reset: step;
+    }
+    .steps li {
+        counter-increment: step;
+    }
+    .steps h3 {
+        font-size: 1.25rem;
+        line-height: 1.25;
+    }
+    .steps h3::before {
+        content: counter(step) '. ';
+        color: var(--eyebrow);
+    }
+    .steps p {
+        margin-top: 0.5rem;
+        color: var(--muted);
+    }
+    .stack > .steps li + li {
+        margin-top: 1.5rem;
+    }
+    .stack > pre {
+        margin-top: 1.5rem;
+    }
+    .stack h3 {
+        font-size: 1.25rem;
+    }
+    .split > * {
+        min-width: 0;
+    }
+    .ticks li {
+        position: relative;
+        padding-inline-start: 1.75rem;
+    }
+    .ticks li + li {
+        margin-top: 0.75rem;
+    }
+    .ticks li::before {
+        content: '';
+        position: absolute;
+        left: 0.125rem;
+        top: 0.5em;
+        width: 0.75rem;
+        height: 0.8125rem;
+        background: var(--brand);
+        clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+    }
+    .hint {
+        margin-top: 1rem;
+        max-width: 44rem;
+    }
+    .facts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+        gap: 1.25rem 2rem;
+        margin-top: 2.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border);
+    }
+    .facts dt {
+        font-size: 0.875rem;
+        color: var(--muted);
+    }
+    .facts dd {
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+    .scroll {
+        margin-top: 1rem;
+        overflow-x: auto;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9375rem;
+    }
+    th,
+    td {
+        padding: 0.625rem 1rem 0.625rem 0;
+        border-top: 1px solid var(--border);
+        text-align: start;
+        vertical-align: top;
+        min-width: 6rem;
+    }
+    thead th {
+        border-top: 0;
+        font-size: 0.8125rem;
+        color: var(--muted);
+    }
+    tbody th {
+        font-weight: 600;
+    }
+    .views {
+        display: grid;
+        gap: 3rem;
+    }
+    .view {
+        min-width: 0;
+    }
+    .view h3 {
+        font-size: 1.25rem;
+    }
+    .view figcaption p {
+        color: var(--muted);
+    }
+    .view > pre {
+        margin-top: 1rem;
+    }
+    .board {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(13rem, 1fr);
+        gap: 1rem;
+    }
+    .board-column {
+        padding: 0.875rem;
+        border-radius: var(--r-control);
+        background: var(--well);
+    }
+    .board-title {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 600;
+    }
+    .board-empty {
+        margin-top: 0.75rem;
+        font-size: 0.875rem;
+        color: var(--muted);
+    }
+    .board-card {
+        margin-top: 0.75rem;
+        padding: 0.75rem;
+        border: 1px solid var(--border);
+        border-radius: var(--r-control);
+        background: var(--surface);
+        font-size: 0.875rem;
+    }
+    .board-card dl > div {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.25rem;
+    }
+    .board-card dt {
+        color: var(--muted);
+    }
+    .notes details {
+        border-top: 1px solid var(--border);
+    }
+    .notes summary {
+        padding-block: 0.75rem;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+    .notes pre {
+        margin-bottom: 1rem;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+    .row-links a {
+        display: inline-block;
+        margin-block: 0.625rem;
+    }
+    .commands-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem;
+        margin-top: 0.75rem;
+    }
+    .combine {
+        display: grid;
+        gap: 2.5rem;
+    }
+    .combine > * {
+        min-width: 0;
+    }
+    @media (min-width: 60rem) {
+        .combine {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+            gap: 4rem;
+        }
+    }
+    fieldset {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        min-width: 0;
+    }
+    legend,
+    .output h2 {
+        padding: 0;
+        margin-bottom: 0.75rem;
+        font-size: 1.5rem;
+    }
+    .choices li {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding-block: 1rem;
+        border-bottom: 1px solid var(--border);
+    }
+    .choices label {
+        display: flex;
+        flex: 1;
+        gap: 0.75rem;
+        min-width: 0;
+        cursor: pointer;
+    }
+    .choices label span span,
+    .choices label strong {
+        display: block;
+    }
+    .choices input {
+        flex: none;
+        width: 1.5rem;
+        height: 1.5rem;
+        margin: 0.125rem 0 0;
+        accent-color: var(--accent);
+    }
+    .moves {
+        display: flex;
+        gap: 0.25rem;
+    }
+    .moves [aria-disabled='true'] {
+        opacity: 0.4;
+        cursor: default;
+    }
+    .name {
+        display: block;
+        margin: 2rem 0 0.5rem;
+        font-weight: 600;
+    }
+    .field {
+        width: 100%;
+    }
+    .field + p {
+        margin-top: 0.5rem;
+    }
+    .error {
+        color: var(--link);
+        font-weight: 600;
+    }
+}

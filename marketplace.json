@@ -1,0 +1,34 @@
+{
+  "specification_version": "0.1.0",
+  "label": "TypedMark Systems Marketplace",
+  "description": "Catalog of reusable TypedMark systems.",
+  "systems": [
+    {
+      "name": "@developassion/meeting-management",
+      "version": "0.1.0",
+      "label": "Meeting Management",
+      "description": "Meetings, the people who attend them, the decisions they make, and the actions that follow.",
+      "keywords": ["meetings", "minutes", "decisions", "actions"],
+      "audiences": ["individual", "team"],
+      "publisher": { "name": "DeveloPassion" },
+      "license": "MIT",
+      "source": {
+        "repository": "https://github.com/DeveloPassion/TypedMarkSystemsMarketplace",
+        "path": "systems/meeting-management",
+        "ref": "meeting-management-0.1.0"
+      }
+    },
+    {
+      "name": "@developassion/typedmark-example",
+      "version": "0.1.0",
+      "label": "TypedMark Example",
+      "description": "Minimal reusable TypedMark system for conformance exercises.",
+      "publisher": { "name": "DeveloPassion" },
+      "license": "MIT",
+      "source": {
+        "repository": "https://github.com/DeveloPassion/TypedMarkExample",
+        "ref": "0.1.0"
+      }
+    }
+  ]
+}

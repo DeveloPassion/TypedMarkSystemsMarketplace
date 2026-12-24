@@ -1,0 +1,10 @@
+---
+import { COPY } from '../copy.ts'
+import Base from '../layouts/Base.astro'
+import { to } from '../site.ts'
+const text = COPY.notFound
+---
+
+<Base title={text.title} description={text.description} path="/404/">
+    <div class="wrap page-head"><h1 class="display">{text.title}</h1><p class="lead">{text.lead}</p><div class="actions"><a class="button" href={to('/#systems')}>{text.action}</a></div></div>
+</Base>

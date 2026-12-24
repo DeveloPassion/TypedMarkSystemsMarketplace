@@ -1,0 +1,44 @@
+---
+import Commands from '../components/Commands.astro'
+import { COPY } from '../copy.ts'
+import Base from '../layouts/Base.astro'
+import { checkCommands } from '../lib/commands.ts'
+import { REPOSITORY } from '../site.ts'
+
+const text = COPY.propose
+const entry = JSON.stringify(
+    {
+        name: 'my-system',
+        version: '1.0.0',
+        label: 'My System',
+        description: 'What it is for, in one sentence.',
+        publisher: { name: 'Your name' },
+        license: 'MIT',
+        source: { repository: 'https://github.com/you/my-system', ref: 'my-system-1.0.0' }
+    },
+    null,
+    2
+)
+---
+
+<Base title={text.title} description={text.description} path="/propose/">
+    <div class="wrap page-head"><h1 class="display">{text.title}</h1><p class="lead">{text.lead}</p></div>
+    <section class="section section-tight">
+        <div class="wrap">
+            <div class="split"><header><h2 class="display">{text.needTitle}</h2></header><ul class="ticks">{text.needs.map((need) => <li>{need}</li>)}</ul></div>
+            <div class="split">
+                <header><h2 class="display">{text.stepsTitle}</h2></header>
+                <div class="stack">
+                    <ol class="steps">{text.steps.map((step) => <li><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
+                    <h3>{text.checkTitle}</h3>
+                    <Commands id="check" label={text.checkTitle} text={checkCommands('0.1.0')} />
+                    <h3>{text.entryTitle}</h3>
+                    <pre tabindex="0" role="region" aria-label={text.entryTitle}><code>{entry}</code></pre>
+                    <h3>{text.updateTitle}</h3>
+                    <p class="muted">{text.updateText}</p>
+                    <p><a class="button" href={REPOSITORY}>{text.action}</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+</Base>

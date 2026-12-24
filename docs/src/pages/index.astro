@@ -1,0 +1,67 @@
+---
+import SystemCard from '../components/SystemCard.astro'
+import { COPY, fill } from '../copy.ts'
+import { SYSTEMS, systemPath } from '../data.ts'
+import Base from '../layouts/Base.astro'
+import { to } from '../site.ts'
+
+const text = COPY.home
+const main = SYSTEMS.filter((system) => !system.learn)
+const learn = SYSTEMS.filter((system) => system.learn)
+// The longest sample note of the first system: it shows both the fields and the text.
+const shown = main[0]
+const sample = shown?.notes.toSorted((a, b) => b.text.length - a.text.length)[0]
+---
+
+<Base title={text.title} description={text.description} path="/">
+    <section class="hero">
+        <div class="wrap hero-grid">
+            <div>
+                <span class="eyebrow">{text.eyebrow}</span>
+                <h1 class="display">{text.h1}</h1>
+                <p class="lead">{text.lead}</p>
+                <div class="actions">
+                    <a class="button" href="#systems">{text.browse}</a>
+                    <a class="button-quiet" href={to('/combine/')}>{text.combine}</a>
+                </div>
+            </div>
+            {shown !== undefined && sample !== undefined && (
+                <figure class="hero-art sample">
+                    <div class="sample-file">
+                        <p class="sample-path">{sample.path}</p>
+                        <pre tabindex="0" role="region" aria-label={sample.path}>{sample.text.trim()}</pre>
+                    </div>
+                    <figcaption class="small"><a class="link" href={to(systemPath(shown.slug))}>{fill(text.artCaption, { system: shown.label })}</a></figcaption>
+                </figure>
+            )}
+        </div>
+    </section>
+    <section class="section" id="systems">
+        <div class:list={['wrap', { 'side-by-side': main.length === 1 && learn.length === 1 }]}>
+            <div class="group">
+                <header class="section-head"><h2 class="display">{text.systemsTitle}</h2><p>{text.systemsLead}</p></header>
+                <div class="grid cols-2">{main.map((system) => <SystemCard system={system} />)}</div>
+            </div>
+            {learn.length > 0 && (
+                <div class="group">
+                    <header class="section-head"><h2 class="display">{text.learnTitle}</h2><p>{text.learnLead}</p></header>
+                    <div class="grid cols-2">{learn.map((system) => <SystemCard system={system} />)}</div>
+                </div>
+            )}
+        </div>
+    </section>
+    <section class="section band">
+        <div class="wrap">
+            <header class="section-head"><h2 class="display">{text.howTitle}</h2></header>
+            <ol class="grid cols-3 steps">{text.how.map((step) => <li><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
+        </div>
+    </section>
+    <section class="section">
+        <div class="wrap">
+            <div class="card contact-block">
+                <div><h2 class="display">{text.proposeTitle}</h2><p>{text.proposeText}</p></div>
+                <div class="actions"><a class="button-quiet" href={to('/propose/')}>{text.proposeAction}</a></div>
+            </div>
+        </div>
+    </section>
+</Base>

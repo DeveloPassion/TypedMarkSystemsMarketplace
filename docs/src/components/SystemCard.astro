@@ -1,0 +1,18 @@
+---
+import { COPY, fill } from '../copy.ts'
+import { systemPath } from '../data.ts'
+import { plural, type SystemPage } from '../lib/systems.ts'
+import { to } from '../site.ts'
+interface Props { system: SystemPage }
+const { system } = Astro.props
+---
+
+<a class="card system-card" href={to(systemPath(system.slug))}>
+    <h3><span class="arrow">{system.label}</span></h3>
+    <p>{system.description}</p>
+    <p class="small">{fill(COPY.home.cardMeta, { types: plural(system.types.length, 'note type'), views: plural(system.views.length, 'view') })}</p>
+    <ul class="chips" aria-label={COPY.system.keywords}>
+        <li class="tag version">{system.version}</li>
+        {system.keywords.map((keyword) => <li class="chip">{keyword}</li>)}
+    </ul>
+</a>
