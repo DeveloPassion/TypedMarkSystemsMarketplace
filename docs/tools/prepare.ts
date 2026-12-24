@@ -146,12 +146,13 @@ async function prepare(entries: readonly CatalogEntry[], checkOnly: boolean): Pr
     const ready = join(mkdtempSync(join(CACHE, `${slug}-ready-`)), slug)
     const created = JSON.parse(await typedmark('instantiate', folder, ready, '--name', slug)) as { created_paths?: string[] }
     // The licenses travel with both files, also when only the repository holds them.
-    const [from, names] = licensesIn(folder).length > 0 ? [folder, licensesIn(folder)] : [root, licensesIn(root)]
-    for (const name of names) {
-        const licenses = join(ready, metadata, 'licenses', ...entry.name.split('/'))
+    const own = licensesIn(folder)
+    const inherited = root === folder ? [] : licensesIn(root).filter((name) => !own.some((file) => file.toLowerCase() === name.toLowerCase()))
+    for (const name of inherited) writeFileSync(join(folder, name), readFileSync(join(root, name)))
+    const licenses = join(ready, metadata, 'licenses', ...entry.name.split('/'))
+    for (const name of [...own, ...inherited]) {
         mkdirSync(licenses, { recursive: true })
-        writeFileSync(join(licenses, name), readFileSync(join(from, name)))
-        if (from !== folder) writeFileSync(join(folder, name), readFileSync(join(from, name)))
+        writeFileSync(join(licenses, name), readFileSync(join(folder, name)))
     }
     assertValid(await typedmark('validate', ready, '--mode', 'instantiated_collection'), `The collection of ${entry.name}@${entry.version}`)
 

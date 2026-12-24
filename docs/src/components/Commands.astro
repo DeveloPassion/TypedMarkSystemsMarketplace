@@ -4,7 +4,7 @@ interface Props { id: string; text: string; label: string }
 const { id, text, label } = Astro.props
 ---
 
-<div class="commands">
+<div class="commands" hidden={text === ''}>
     <pre tabindex="0" role="region" aria-label={label}><code id={id}>{text}</code></pre>
     <div class="commands-actions" data-needs-js>
         <button class="button-quiet" type="button" data-copy={id} data-status={`${id}-status`} data-done={COPY.combine.copied} data-failed={COPY.combine.copyFailed}>{COPY.combine.copy}</button>

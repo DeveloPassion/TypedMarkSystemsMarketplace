@@ -53,6 +53,10 @@ describe.each(pages)('%s', (page) => {
     })
 })
 
+test('the Combine page has the block that its script fills', () => {
+    expect((html.get('combine/index.html') ?? '').includes('id="combine-commands"')).toBe(systems.length > 1)
+})
+
 test('the cover image is there', () => {
     expect(existsSync(join(DIST, 'images/cover.png'))).toBe(true)
 })

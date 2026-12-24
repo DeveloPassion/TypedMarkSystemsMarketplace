@@ -44,7 +44,7 @@ const sources = SYSTEMS.map(({ slug, label, repository, ref, path }) => ({ slug,
                 <h2 class="display">{text.commandsTitle}</h2>
                 <noscript><p class="note">{text.noScript}</p></noscript>
                 <div role="status" data-need data-text={text.needTwo}></div>
-                {TOGETHER.length > 1 && <Commands id="combine-commands" label={text.commandsTitle} text={combineCommands(TOGETHER, specification, name)} />}
+                {SYSTEMS.length > 1 && <Commands id="combine-commands" label={text.commandsTitle} text={TOGETHER.length > 1 ? combineCommands(TOGETHER, specification, name) : ''} />}
             </div>
         </div>
     </section>
