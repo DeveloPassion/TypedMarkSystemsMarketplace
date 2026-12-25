@@ -30,7 +30,7 @@ jobs:
         with:
           persist-credentials: false
           repository: DeveloPassion/TypedMark
-          ref: 58f93d86171cb720f45162f19b5f331e12409d1e
+          ref: 0e7ebe7595f9b3d2963a5ba349bc04606b0936e3
           path: TypedMark
 
       - name: Check out specification
@@ -86,7 +86,7 @@ jobs:
         with:
           persist-credentials: false
           repository: DeveloPassion/TypedMark
-          ref: 58f93d86171cb720f45162f19b5f331e12409d1e
+          ref: 0e7ebe7595f9b3d2963a5ba349bc04606b0936e3
           path: TypedMark
 
       - name: Check out specification
