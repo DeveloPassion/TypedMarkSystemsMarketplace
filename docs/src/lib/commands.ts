@@ -5,7 +5,7 @@
 
 export const TOOLING_REPOSITORY = 'https://github.com/DeveloPassion/TypedMark'
 // A tag: the main branch of the tooling changes, and the commands must keep working.
-const TOOLING_RELEASE = '0.6.0'
+const TOOLING_RELEASE = '0.6.1'
 export const SPECIFICATION_REPOSITORY = 'https://github.com/DeveloPassion/TypedMarkSpecification'
 // The clones start with `_`: the name of a collection cannot, so it never meets one of them.
 const CLI = 'bun _tooling/src/cli.ts'
