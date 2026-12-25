@@ -19,7 +19,7 @@ Then:
 1. Validate your system folder:
 
    ```sh
-   git clone --depth 1 --branch 0.3.0 https://github.com/DeveloPassion/TypedMark _tooling
+   git clone --depth 1 --branch 0.4.0 https://github.com/DeveloPassion/TypedMark _tooling
    git clone --depth 1 --branch 0.1.0 https://github.com/DeveloPassion/TypedMarkSpecification _specification
    bun install --cwd _tooling --frozen-lockfile
    bun _tooling/src/cli.ts validate my-system --schemas _specification/schema/json-schema --mode system_definition
