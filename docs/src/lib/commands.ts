@@ -4,6 +4,8 @@
 // checked (`tools/catalog.ts`), or from a name that `validName` accepted.
 
 export const TOOLING_REPOSITORY = 'https://github.com/DeveloPassion/TypedMark'
+// A tag: the main branch of the tooling changes, and the commands must keep working.
+const TOOLING_RELEASE = '0.1.0'
 export const SPECIFICATION_REPOSITORY = 'https://github.com/DeveloPassion/TypedMarkSpecification'
 // The clones start with `_`: the name of a collection cannot, so it never meets one of them.
 const CLI = 'bun _tooling/src/cli.ts'
@@ -30,7 +32,7 @@ const systemFolder = (system: SystemSource): string =>
     quote(system.path === '' ? cloneFolder(system) : `${cloneFolder(system)}/${system.path}`)
 
 const tools = (specification: string): string[] => [
-    `git clone ${TOOLING_REPOSITORY} _tooling`,
+    `git clone --depth 1 --branch ${TOOLING_RELEASE} ${TOOLING_REPOSITORY} _tooling`,
     `git clone --depth 1 --branch ${specification} ${SPECIFICATION_REPOSITORY} _specification`,
     'bun install --cwd _tooling --frozen-lockfile'
 ]

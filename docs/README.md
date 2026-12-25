@@ -50,6 +50,9 @@ Astro builds pages without their style sheet; `test:dist` finds that.
   lives under a path.
 - `INDEXABLE` in `src/site.ts` is `false` until the official launch
   ([issue 6](https://github.com/DeveloPassion/TypedMarkSystemsMarketplace/issues/6)).
+- The commands clone a release of the tooling, `TOOLING_RELEASE` in
+  `src/lib/commands.ts`. A newer release also changes `CONTRIBUTING.md` and the
+  commit of TypedMark in `.github/workflows/ci.yml`.
 - After a change of `public/favicon.svg`, run `bun tools/images/cover.ts`: the
   header and the cover image use the same mark.
 

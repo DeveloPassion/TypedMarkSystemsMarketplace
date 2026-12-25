@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { combineCommands, installCommands, validName, type SystemSource } from './commands.ts'
+import { checkCommands, combineCommands, installCommands, validName, type SystemSource } from './commands.ts'
 
 const meetings: SystemSource = { slug: 'meetings', label: 'Meetings', repository: 'https://example.com/m', ref: 'm-1.0.0', path: 'systems/m' }
 const root: SystemSource = { slug: 'root', label: 'Say "hi" $(now)', repository: 'https://example.com/r', ref: '1.0.0', path: '' }
@@ -45,4 +45,17 @@ describe('commands', () => {
             expect(validName(name)).toBe(valid)
         }
     )
+})
+
+describe('the tooling', () => {
+    test('is a release, because its main branch changes', () => {
+        const clone = /^git clone --depth 1 --branch \d+\.\d+\.\d+ https:\/\/github\.com\/DeveloPassion\/TypedMark _tooling$/mu
+        expect(installCommands(meetings, '0.1.0', undefined)).toMatch(clone)
+        expect(combineCommands([root, meetings], '0.1.0', 'mine')).toMatch(clone)
+    })
+    test('CONTRIBUTING.md shows the same commands', async () => {
+        const guide = await Bun.file(new URL('../../../CONTRIBUTING.md', import.meta.url)).text()
+        const shown = guide.split(/\r?\n/u).map((line) => line.trim())
+        for (const line of checkCommands('0.1.0').split('\n')) expect(shown).toContain(line)
+    })
 })
