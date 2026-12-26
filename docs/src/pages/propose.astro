@@ -31,7 +31,7 @@ const entry = JSON.stringify(
                 <div class="stack">
                     <ol class="steps">{text.steps.map((step) => <li><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
                     <h3>{text.checkTitle}</h3>
-                    <Commands id="check" label={text.checkTitle} text={checkCommands('0.1.0')} />
+                    <Commands id="check" label={text.checkTitle} text={checkCommands('0.2.0')} />
                     <h3>{text.entryTitle}</h3>
                     <pre tabindex="0" role="region" aria-label={text.entryTitle}><code>{entry}</code></pre>
                     <h3>{text.updateTitle}</h3>

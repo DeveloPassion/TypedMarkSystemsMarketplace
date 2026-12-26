@@ -1,8 +1,23 @@
 {
-  "specification_version": "0.1.0",
+  "specification_version": "0.2.0",
   "label": "TypedMark Systems Marketplace",
   "description": "Catalog of reusable TypedMark systems.",
   "systems": [
+    {
+      "name": "@developassion/meeting-management",
+      "version": "0.2.0",
+      "label": "Meeting Management",
+      "description": "Meetings, the people who attend them, the decisions they make, and the actions that follow.",
+      "keywords": ["meetings", "minutes", "decisions", "actions"],
+      "audiences": ["individual", "team"],
+      "publisher": { "name": "DeveloPassion" },
+      "license": "MIT",
+      "source": {
+        "repository": "https://github.com/DeveloPassion/TypedMarkSystemsMarketplace",
+        "path": "systems/meeting-management",
+        "ref": "meeting-management-0.2.0"
+      }
+    },
     {
       "name": "@developassion/meeting-management",
       "version": "0.1.0",
@@ -16,6 +31,21 @@
         "repository": "https://github.com/DeveloPassion/TypedMarkSystemsMarketplace",
         "path": "systems/meeting-management",
         "ref": "meeting-management-0.1.0"
+      }
+    },
+    {
+      "name": "@developassion/action-management",
+      "version": "0.2.0",
+      "label": "Action Management",
+      "description": "Ideas, goals, plans, projects, and tasks: from a first thought to the work that gets done.",
+      "keywords": ["ideas", "goals", "plans", "projects", "tasks"],
+      "audiences": ["individual", "team"],
+      "publisher": { "name": "DeveloPassion" },
+      "license": "MIT",
+      "source": {
+        "repository": "https://github.com/DeveloPassion/TypedMarkSystemsMarketplace",
+        "path": "systems/action-management",
+        "ref": "action-management-0.2.0"
       }
     },
     {
