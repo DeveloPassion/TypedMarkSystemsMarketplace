@@ -10,6 +10,7 @@ the commands that combine several systems into one collection.
 | System | What it is for |
 | --- | --- |
 | [Meeting Management](systems/meeting-management/README.md) | Meetings, attendees, minutes, decisions, and actions |
+| [Action Management](systems/action-management/README.md) | Ideas, goals, plans, projects, and tasks |
 | [TypedMark Example](https://github.com/DeveloPassion/TypedMarkExample) | A minimal system to learn from |
 
 ## What is where

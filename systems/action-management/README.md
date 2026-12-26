@@ -1,0 +1,173 @@
+# Action Management
+
+A TypedMark `0.1.0` system for getting things done: capture an idea, decide what
+it becomes, split the work, and see what is left.
+
+A plan is the route to a goal: it says which projects you need, in which order,
+and why. A project is one piece of that work, and it ends.
+
+## Note types
+
+| Type | What it is | Stored as | Sections |
+| --- | --- | --- | --- |
+| idea | Something that you could do, before you decide | `Ideas/{title}` | |
+| goal | A result that you want | `Goals/{title}` | Why, Done when |
+| plan | The route to a goal | `Plans/{title}` | Approach, Steps |
+| project | A piece of work with a clear end, made of tasks | `Projects/{title}` | Outcome, Notes |
+| task | One thing to do | `Tasks/{title}` | |
+
+You do not need all five. A list of tasks is a good start. Add a project when
+some tasks belong together, a goal when you want to remember why, and a plan
+when a goal needs several projects.
+
+## Fields
+
+Goals, plans, projects, and tasks have the same five fields. Only `title` is
+required.
+
+| Field | What it holds |
+| --- | --- |
+| `title` | The name of the note, and of its file |
+| `status` | See below |
+| `parent` | A link to the note that this one is part of |
+| `due` | The last day for it |
+| `completed_on` | The day you finished it |
+
+An idea has `title`, `status`, `captured_on` (the day you had it), and `became`
+(links to the goal, plan, project, or task that it became).
+
+Status values, with the default first:
+
+- idea: `new`, `exploring`, `promoted`, `dropped`
+- goal and project: `planned`, `active`, `paused`, `done`, `dropped`
+- plan: `draft`, `active`, `paused`, `done`, `dropped`
+- task: `todo`, `doing`, `waiting`, `done`, `dropped`
+
+Write the status in each note, also when it is the default: a board puts a card
+without a written status in the column "Other".
+
+## One link upward
+
+Each note names its parent, and no note lists its children. You write each link
+once, and the view `work-breakdown` shows the other direction.
+
+| Note | Its parent can be |
+| --- | --- |
+| goal | a larger goal |
+| plan | a goal |
+| project | a plan or a goal |
+| task | a project or a larger task |
+
+A parent can always stay empty.
+
+## From an idea to a finished task
+
+Each step is a Markdown file that you create or change in your editor.
+
+1. Capture the idea in `Ideas/Host a street party.md`:
+
+   ```markdown
+   ---
+   note_type: idea
+   title: Host a street party
+   status: new
+   captured_on: 2027-03-01
+   ---
+   ```
+
+2. You decide to do it. Create `Projects/Organize the street party.md`:
+
+   ```markdown
+   ---
+   note_type: project
+   title: Organize the street party
+   status: active
+   due: 2027-06-19
+   ---
+
+   ## Outcome
+
+   The whole street eats together on one evening in June.
+
+   ## Notes
+   ```
+
+3. In the idea, change `status` to `promoted` and add the link:
+
+   ```yaml
+   status: promoted
+   became: ["[[Projects/Organize the street party]]"]
+   ```
+
+4. Create `Tasks/Ask the town for a permit.md`:
+
+   ```markdown
+   ---
+   note_type: task
+   title: Ask the town for a permit
+   status: todo
+   parent: "[[Projects/Organize the street party]]"
+   due: 2027-04-10
+   ---
+   ```
+
+5. When the task is finished, change `status` to `done` and add
+   `completed_on: 2027-04-02`.
+
+The files in `.typedmark/templates/` have every field and section of a new note.
+
+## Views
+
+- `tasks-by-status`: a board, with the nearest due date first
+- `tasks-by-due-date`: a calendar of the open tasks, with a backlog for the tasks without a date
+- `work-breakdown`: a tree of goals, plans, projects, and tasks
+- `ideas-to-review`: a table of the ideas without a decision, oldest first
+
+## Install
+
+You need [Bun](https://bun.sh). Clone the three repositories side by side, and
+install the dependencies of the tooling:
+
+```sh
+git clone https://github.com/DeveloPassion/TypedMarkSystemsMarketplace
+git clone https://github.com/DeveloPassion/TypedMarkSpecification
+git clone https://github.com/DeveloPassion/TypedMark
+(cd TypedMark && bun install --frozen-lockfile)
+```
+
+Create your collection in a new folder, then validate it and print a view:
+
+```sh
+SCHEMAS=TypedMarkSpecification/schema/json-schema
+bun TypedMark/src/cli.ts instantiate TypedMarkSystemsMarketplace/systems/action-management my-actions --name my-actions --schemas $SCHEMAS
+bun TypedMark/src/cli.ts validate my-actions --schemas $SCHEMAS
+bun TypedMark/src/cli.ts view my-actions work-breakdown --schemas $SCHEMAS
+```
+
+`my-actions` is a folder of plain Markdown files. Open it in any editor. It
+does not need this repository any more.
+
+The collection starts with a short invented story: an idea that became a goal,
+with one plan, two projects, and their tasks. Delete these notes when you no
+longer need them.
+
+## With Meeting Management
+
+This system works in one collection with
+[Meeting Management](../meeting-management/README.md). They share no note type,
+folder, or view. An action is what someone agreed to do in a meeting, and it has
+an owner. A task is a part of your own work. When an action is more than one
+step, create a project for it.
+
+If you have a collection with meetings already, add this system to it. Without
+`--write`, the command only shows what it will change:
+
+```sh
+bun TypedMark/src/cli.ts add my-meetings --system TypedMarkSystemsMarketplace/systems/action-management --schemas $SCHEMAS --write
+```
+
+To start with both, create the collection from the two systems:
+
+```sh
+bun TypedMark/src/cli.ts compose my-work --name my-work --description "Meetings and actions" --source TypedMarkSystemsMarketplace/systems/meeting-management --source TypedMarkSystemsMarketplace/systems/action-management --schemas $SCHEMAS
+```

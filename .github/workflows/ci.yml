@@ -14,9 +14,15 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  meeting-management:
+  system:
+    name: ${{ matrix.system }}
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [meeting-management, action-management]
     runs-on: ubuntu-latest
     env:
+      SYSTEM: ${{ matrix.system }}
       SCHEMAS: TypedMarkSpecification/schema/json-schema
     steps:
       - name: Check out the marketplace
@@ -51,12 +57,12 @@ jobs:
 
       - name: Validate the system definition
         run: |
-          bun TypedMark/src/cli.ts validate Marketplace/systems/meeting-management --schemas "$SCHEMAS" --mode system_definition | tee definition.json
+          bun TypedMark/src/cli.ts validate "Marketplace/systems/$SYSTEM" --schemas "$SCHEMAS" --mode system_definition | tee definition.json
           jq -e '.valid and .evaluation == "complete" and .results == []' definition.json
 
       - name: Instantiate, remove the source, and validate offline
         run: |
-          bun TypedMark/src/cli.ts instantiate Marketplace/systems/meeting-management instance --name ci-meetings --schemas "$SCHEMAS"
+          bun TypedMark/src/cli.ts instantiate "Marketplace/systems/$SYSTEM" instance --name "ci-$SYSTEM" --schemas "$SCHEMAS"
           rm -rf Marketplace
           bun TypedMark/src/cli.ts validate instance --schemas "$SCHEMAS" --mode instantiated_collection | tee instance.json
           jq -e '.valid and .evaluation == "complete" and .results == []' instance.json
@@ -66,6 +72,58 @@ jobs:
           for view in instance/.typedmark/views/*.md; do
             bun TypedMark/src/cli.ts view instance "$(basename "$view" .md)" --schemas "$SCHEMAS"
           done
+
+  together:
+    runs-on: ubuntu-latest
+    env:
+      SCHEMAS: TypedMarkSpecification/schema/json-schema
+    steps:
+      - name: Check out the marketplace
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: Marketplace
+
+      - name: Check out reference tooling
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          repository: DeveloPassion/TypedMark
+          ref: 83d30f57a48d6844257cd0d21a8f274b6dfc354c
+          path: TypedMark
+
+      - name: Check out specification
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          repository: DeveloPassion/TypedMarkSpecification
+          ref: 2b8ae4f0ee5468203c692e5d149bed0481de8a44
+          path: TypedMarkSpecification
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+
+      - name: Install locked tooling dependencies
+        working-directory: TypedMark
+        run: bun install --frozen-lockfile
+
+      - name: Compose both systems, and print every view
+        run: |
+          bun TypedMark/src/cli.ts compose both --name ci-both --description "Meetings and actions" \
+            --source Marketplace/systems/meeting-management --source Marketplace/systems/action-management \
+            --schemas "$SCHEMAS" | tee compose.json
+          jq -e '.collisions == [] and .report.valid and .report.evaluation == "complete" and .report.results == []' compose.json
+          for view in both/.typedmark/views/*.md; do
+            bun TypedMark/src/cli.ts view both "$(basename "$view" .md)" --schemas "$SCHEMAS"
+          done
+
+      - name: Add the action system to a collection with meetings
+        run: |
+          bun TypedMark/src/cli.ts instantiate Marketplace/systems/meeting-management meetings --name ci-meetings --schemas "$SCHEMAS"
+          bun TypedMark/src/cli.ts add meetings --system Marketplace/systems/action-management --schemas "$SCHEMAS" --starters --write
+          bun TypedMark/src/cli.ts validate meetings --schemas "$SCHEMAS" --mode instantiated_collection | tee added.json
+          jq -e '.valid and .evaluation == "complete" and .results == []' added.json
 
   website:
     runs-on: ubuntu-latest
@@ -135,7 +193,7 @@ jobs:
 
   deploy:
     if: github.ref == 'refs/heads/main'
-    needs: [meeting-management, website]
+    needs: [system, together, website]
     runs-on: ubuntu-latest
     permissions:
       pages: write
