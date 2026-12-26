@@ -60,6 +60,7 @@ To change a title, use the `edit` command. It renames the file and updates the
 links to it. [Install](#install) shows how to get the tooling:
 
 ```sh
+SCHEMAS=TypedMarkSpecification/schema/json-schema
 bun TypedMark/src/cli.ts edit my-actions "Tasks/Buy the wood.md" --set title="Buy the larch boards" --schemas $SCHEMAS --write
 ```
 
