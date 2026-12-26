@@ -11,6 +11,7 @@ query:
     - {kind: field, field: status, as: status}
     - {kind: field, field: parent, as: parent}
     - {kind: field, field: due, as: due}
+    - {kind: field, field: completed_on, as: completed_on}
   order_by:
     - {column: due, direction: asc, nulls: last}
     - {column: title, direction: asc}
@@ -20,6 +21,7 @@ presentation:
     - {column: title, label: Task}
     - {column: parent, label: Part of}
     - {column: due, label: Due}
+    - {column: completed_on, label: Completed}
   board:
     column: status
     columns:

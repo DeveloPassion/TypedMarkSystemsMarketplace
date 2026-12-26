@@ -22,8 +22,11 @@ when a goal needs several projects.
 
 ## Fields
 
-Goals, plans, projects, and tasks have the same five fields. Only `title` is
-required.
+Every note needs `note_type` and `title`. A goal, a plan, and a project also need
+their section headings, even when the sections are empty. All the other fields
+are optional.
+
+Goals, plans, projects, and tasks have the same five fields.
 
 | Field | What it holds |
 | --- | --- |
@@ -44,12 +47,28 @@ Status values, with the default first:
 - task: `todo`, `doing`, `waiting`, `done`, `dropped`
 
 Write the status in each note, also when it is the default: a board puts a card
-without a written status in the column "Other".
+without a written status in the column "Other". When you drop a project, drop its
+open tasks too: the task views show each task by its own status.
+
+## Titles
+
+The title is also the name of the file. So a title has no `/`, `:`, `?`, or other
+character that a file name cannot have, and two notes of one type cannot have
+the same title.
+
+To change a title, use the `edit` command. It renames the file and updates the
+links to it. [Install](#install) shows how to get the tooling:
+
+```sh
+bun TypedMark/src/cli.ts edit my-actions "Tasks/Buy the wood.md" --set title="Buy the larch boards" --schemas $SCHEMAS --write
+```
 
 ## One link upward
 
-Each note names its parent, and no note lists its children. You write each link
-once, and the view `work-breakdown` shows the other direction.
+Each note names its parent in the field `parent`. You write this link once, and
+the view `work-breakdown` shows the other direction. A plan also names its
+projects in its Steps section, to give their order. The tree reads only `parent`,
+so set it in each project of the plan.
 
 | Note | Its parent can be |
 | --- | --- |
@@ -118,7 +137,7 @@ The files in `.typedmark/templates/` have every field and section of a new note.
 
 ## Views
 
-- `tasks-by-status`: a board, with the nearest due date first
+- `tasks-by-status`: a board, with the nearest due date first, and the day you finished each task
 - `tasks-by-due-date`: a calendar of the open tasks, with a backlog for the tasks without a date
 - `work-breakdown`: a tree of goals, plans, projects, and tasks
 - `ideas-to-review`: a table of the ideas without a decision, oldest first
@@ -135,7 +154,8 @@ git clone https://github.com/DeveloPassion/TypedMark
 (cd TypedMark && bun install --frozen-lockfile)
 ```
 
-Create your collection in a new folder, then validate it and print a view:
+Create your collection in a new folder, then validate it and print a view. On
+Windows, run these commands in Git Bash:
 
 ```sh
 SCHEMAS=TypedMarkSpecification/schema/json-schema
@@ -163,11 +183,13 @@ If you have a collection with meetings already, add this system to it. Without
 `--write`, the command only shows what it will change:
 
 ```sh
+SCHEMAS=TypedMarkSpecification/schema/json-schema
 bun TypedMark/src/cli.ts add my-meetings --system TypedMarkSystemsMarketplace/systems/action-management --schemas $SCHEMAS --write
 ```
 
 To start with both, create the collection from the two systems:
 
 ```sh
+SCHEMAS=TypedMarkSpecification/schema/json-schema
 bun TypedMark/src/cli.ts compose my-work --name my-work --description "Meetings and actions" --source TypedMarkSystemsMarketplace/systems/meeting-management --source TypedMarkSystemsMarketplace/systems/action-management --schemas $SCHEMAS
 ```
