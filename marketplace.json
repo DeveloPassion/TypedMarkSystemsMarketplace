@@ -19,6 +19,21 @@
       }
     },
     {
+      "name": "@developassion/action-management",
+      "version": "0.1.0",
+      "label": "Action Management",
+      "description": "Ideas, goals, plans, projects, and tasks: from a first thought to the work that gets done.",
+      "keywords": ["ideas", "goals", "plans", "projects", "tasks"],
+      "audiences": ["individual", "team"],
+      "publisher": { "name": "DeveloPassion" },
+      "license": "MIT",
+      "source": {
+        "repository": "https://github.com/DeveloPassion/TypedMarkSystemsMarketplace",
+        "path": "systems/action-management",
+        "ref": "action-management-0.1.0"
+      }
+    },
+    {
       "name": "@developassion/typedmark-example",
       "version": "0.1.0",
       "label": "TypedMark Example",
