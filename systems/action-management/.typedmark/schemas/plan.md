@@ -1,5 +1,5 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 note_type: plan
 label: Plan
 description: The route to a goal, with the projects it needs and their order.

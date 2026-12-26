@@ -1,6 +1,6 @@
 # Action Management
 
-A TypedMark `0.2.0` system for getting things done: capture an idea, decide what
+A TypedMark `0.3.0` system for getting things done: capture an idea, decide what
 it becomes, split the work, and see what is left.
 
 A plan is the route to a goal: it says which projects you need, in which order,
@@ -172,6 +172,21 @@ does not need this repository any more.
 The collection starts with a short invented story: an idea that became a goal,
 with one plan, two projects, and their tasks. Delete these notes when you no
 longer need them.
+
+## In French
+
+The names and descriptions of the note types, fields, and views also exist in
+French. This shows a board with French column names:
+
+```sh
+SCHEMAS=TypedMarkSpecification/schema/json-schema
+bun TypedMark/src/cli.ts view my-actions tasks-by-status --language fr --schemas $SCHEMAS
+```
+
+Your notes do not change: the stored values, the headings, and the folders stay
+in English. For another language, copy
+`.typedmark/translations/action-management-fr.md`, and give the copy its own name, `locale`,
+and texts.
 
 ## With Meeting Management
 

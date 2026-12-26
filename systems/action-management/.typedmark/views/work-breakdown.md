@@ -1,10 +1,10 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 view: work-breakdown
 label: Work breakdown
 description: Goals, with their plans, projects, and tasks below them.
 query:
-  specification_version: 0.2.0
+  specification_version: 0.3.0
   note_types: [goal, plan, project, task]
   select:
     - {kind: field, field: title, as: title}

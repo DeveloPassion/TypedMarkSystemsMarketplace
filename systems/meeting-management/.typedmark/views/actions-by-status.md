@@ -1,10 +1,10 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 view: actions-by-status
 label: Actions by status
 description: Every action on a board, the nearest due date first.
 query:
-  specification_version: 0.2.0
+  specification_version: 0.3.0
   note_types: [action]
   select:
     - {kind: field, field: title, as: title}

@@ -1,6 +1,6 @@
 # Meeting Management
 
-A TypedMark `0.2.0` system for meetings: who attended, what was on the agenda,
+A TypedMark `0.3.0` system for meetings: who attended, what was on the agenda,
 what was said, what was decided, and who does what next.
 
 ## Note types
@@ -59,3 +59,18 @@ does not need this repository any more.
 
 The collection starts with a short invented story: two people, two meetings,
 one decision, and two actions. Delete these notes when you no longer need them.
+
+## In French
+
+The names and descriptions of the note types, fields, and views also exist in
+French. This shows a board with French column names:
+
+```sh
+SCHEMAS=TypedMarkSpecification/schema/json-schema
+bun TypedMark/src/cli.ts view my-meetings actions-by-status --language fr --schemas $SCHEMAS
+```
+
+Your notes do not change: the stored values, the headings, and the folders stay
+in English. For another language, copy
+`.typedmark/translations/meeting-management-fr.md`, and give the copy its own name, `locale`,
+and texts.

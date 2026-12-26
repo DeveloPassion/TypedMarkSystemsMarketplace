@@ -1,10 +1,10 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 view: meetings-by-date
 label: Meetings by date
 description: Every meeting, newest first.
 query:
-  specification_version: 0.2.0
+  specification_version: 0.3.0
   note_types: [meeting]
   select:
     - {kind: field, field: meeting_date, as: date}

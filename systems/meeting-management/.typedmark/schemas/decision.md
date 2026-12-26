@@ -1,5 +1,5 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 note_type: decision
 label: Decision
 description: One decision, with its context and the meeting that made it.

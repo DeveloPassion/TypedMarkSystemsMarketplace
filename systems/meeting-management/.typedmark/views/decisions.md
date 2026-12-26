@@ -1,10 +1,10 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 view: decisions
 label: Decisions
 description: Every decision, newest first.
 query:
-  specification_version: 0.2.0
+  specification_version: 0.3.0
   note_types: [decision]
   select:
     - {kind: field, field: decided_on, as: date}
