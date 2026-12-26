@@ -22,9 +22,10 @@ when a goal needs several projects.
 
 ## Fields
 
-Every note needs `note_type` and `title`. A goal, a plan, and a project also need
-their section headings, even when the sections are empty. All the other fields
-are optional.
+Every note needs `note_type`. Write the `title` too, because the views show the
+path of a note that has none. A goal, a plan, and a project also need their
+section headings, even when the sections are empty. All the other fields are
+optional.
 
 Goals, plans, projects, and tasks have the same five fields.
 
