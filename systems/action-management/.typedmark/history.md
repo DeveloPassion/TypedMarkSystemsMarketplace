@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 history:
   - version: 0.1.0
     changes:
@@ -36,6 +36,8 @@ history:
       - {op: add_view, view: tasks-by-due-date}
       - {op: add_view, view: tasks-by-status}
       - {op: add_view, view: work-breakdown}
+  - version: 0.2.0
+    changes: []
 ---
 
 The first release of the system.

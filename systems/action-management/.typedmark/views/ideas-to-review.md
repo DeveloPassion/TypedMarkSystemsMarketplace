@@ -1,10 +1,10 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 view: ideas-to-review
 label: Ideas to review
 description: The ideas without a decision, oldest first.
 query:
-  specification_version: 0.1.0
+  specification_version: 0.2.0
   note_types: [idea]
   where:
     kind: any

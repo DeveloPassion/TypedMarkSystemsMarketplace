@@ -1,6 +1,6 @@
 # Meeting Management
 
-A TypedMark `0.1.0` system for meetings: who attended, what was on the agenda,
+A TypedMark `0.2.0` system for meetings: who attended, what was on the agenda,
 what was said, what was decided, and who does what next.
 
 ## Note types

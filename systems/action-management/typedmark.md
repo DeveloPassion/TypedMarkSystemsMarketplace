@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 extensions:
   typedmark:queries: 0.1.0
   typedmark:systems: 0.1.0
@@ -7,7 +7,7 @@ extensions:
 name: "@developassion/action-management"
 label: Action Management
 description: "Ideas, goals, plans, projects, and tasks: from a first thought to the work that gets done."
-version: 0.1.0
+version: 0.2.0
 keywords: [ideas, goals, plans, projects, tasks]
 audiences: [individual, team]
 publisher:

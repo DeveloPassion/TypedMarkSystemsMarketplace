@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 extensions:
   typedmark:queries: 0.1.0
   typedmark:systems: 0.1.0
@@ -7,7 +7,7 @@ extensions:
 name: "@developassion/meeting-management"
 label: Meeting Management
 description: Meetings, the people who attend them, the decisions they make, and the actions that follow.
-version: 0.1.0
+version: 0.2.0
 keywords: [meetings, minutes, decisions, actions]
 audiences: [individual, team]
 publisher:

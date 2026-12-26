@@ -1,6 +1,6 @@
 # Action Management
 
-A TypedMark `0.1.0` system for getting things done: capture an idea, decide what
+A TypedMark `0.2.0` system for getting things done: capture an idea, decide what
 it becomes, split the work, and see what is left.
 
 A plan is the route to a goal: it says which projects you need, in which order,
@@ -47,9 +47,9 @@ Status values, with the default first:
 - plan: `draft`, `active`, `paused`, `done`, `dropped`
 - task: `todo`, `doing`, `waiting`, `done`, `dropped`
 
-Write the status in each note, also when it is the default: a board puts a card
-without a written status in the column "Other". When you drop a project, drop its
-open tasks too: the task views show each task by its own status.
+You can leave out a status that is the default: a task without a status stands in
+the column "To do" of the board. When you drop a project, drop its open tasks too:
+the task views show each task by its own status.
 
 ## Titles
 
