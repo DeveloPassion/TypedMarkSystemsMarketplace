@@ -56,6 +56,6 @@ describe('the tooling', () => {
     test('CONTRIBUTING.md shows the same commands', async () => {
         const guide = await Bun.file(new URL('../../../CONTRIBUTING.md', import.meta.url)).text()
         const shown = guide.split(/\r?\n/u).map((line) => line.trim())
-        for (const line of checkCommands('0.2.0').split('\n')) expect(shown).toContain(line)
+        for (const line of checkCommands('0.3.0').split('\n')) expect(shown).toContain(line)
     })
 })
