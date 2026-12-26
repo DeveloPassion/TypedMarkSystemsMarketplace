@@ -36,7 +36,7 @@ jobs:
         with:
           persist-credentials: false
           repository: DeveloPassion/TypedMark
-          ref: 52c6a1cd78fb1a5c2cc64036ed62b5a22e669038
+          ref: f9ccf3eff11833fd09d2d6e55fd219424063895a
           path: TypedMark
 
       - name: Check out specification
@@ -44,7 +44,7 @@ jobs:
         with:
           persist-credentials: false
           repository: DeveloPassion/TypedMarkSpecification
-          ref: 2b8ae4f0ee5468203c692e5d149bed0481de8a44
+          ref: 5b8fdc8044f73e2f0a77e1354328a22216d9652b
           path: TypedMarkSpecification
 
       - uses: oven-sh/setup-bun@v2
@@ -89,7 +89,7 @@ jobs:
         with:
           persist-credentials: false
           repository: DeveloPassion/TypedMark
-          ref: 52c6a1cd78fb1a5c2cc64036ed62b5a22e669038
+          ref: f9ccf3eff11833fd09d2d6e55fd219424063895a
           path: TypedMark
 
       - name: Check out specification
@@ -97,7 +97,7 @@ jobs:
         with:
           persist-credentials: false
           repository: DeveloPassion/TypedMarkSpecification
-          ref: 2b8ae4f0ee5468203c692e5d149bed0481de8a44
+          ref: 5b8fdc8044f73e2f0a77e1354328a22216d9652b
           path: TypedMarkSpecification
 
       - uses: oven-sh/setup-bun@v2
@@ -144,7 +144,7 @@ jobs:
         with:
           persist-credentials: false
           repository: DeveloPassion/TypedMark
-          ref: 52c6a1cd78fb1a5c2cc64036ed62b5a22e669038
+          ref: f9ccf3eff11833fd09d2d6e55fd219424063895a
           path: TypedMark
 
       - name: Check out specification
@@ -152,7 +152,7 @@ jobs:
         with:
           persist-credentials: false
           repository: DeveloPassion/TypedMarkSpecification
-          ref: 2b8ae4f0ee5468203c692e5d149bed0481de8a44
+          ref: 5b8fdc8044f73e2f0a77e1354328a22216d9652b
           path: TypedMarkSpecification
 
       - uses: oven-sh/setup-bun@v2
