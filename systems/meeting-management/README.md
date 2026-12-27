@@ -35,11 +35,10 @@ The tooling writes both links. This creates an action, and adds it to its meetin
 
 ```sh
 SCHEMAS=TypedMarkSpecification/schema/json-schema
-bun TypedMark/src/cli.ts create my-meetings action --set title='"Call Ana: part two"' --set meeting='"[[2026-01-19 - Website design review]]"' --schemas $SCHEMAS --write
+bun TypedMark/src/cli.ts create my-meetings action --set title="Call Ana: part two" --set meeting="[[2026-01-19 - Website design review]]" --schemas $SCHEMAS --write
 ```
 
-Without `--write`, the command only shows what it will change. A value has the form
-of YAML, so a text with a colon, and a link, need the double quotes.
+Without `--write`, the command only shows what it will change.
 
 ## Views
 

@@ -144,11 +144,8 @@ the values that you can still give:
 
 ```sh
 SCHEMAS=TypedMarkSpecification/schema/json-schema
-bun TypedMark/src/cli.ts create my-actions task --set title='"Call Ana: part two"' --schemas $SCHEMAS --write
+bun TypedMark/src/cli.ts create my-actions task --set title="Call Ana: part two" --schemas $SCHEMAS --write
 ```
-
-A value has the form of YAML, so a text with a colon, and a link, need the double
-quotes.
 
 ## Views
 
