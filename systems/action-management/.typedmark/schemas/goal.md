@@ -1,11 +1,11 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 note_type: goal
 label: Goal
 description: A result that you want, and how you will know that you have it.
 storage:
   folder_pattern: Goals
-  note_name_pattern: "{title}"
+  note_name_pattern: "{title:safe}"
 inputs: [title, parent, due]
 frontmatter:
   title: {type: text, not_blank: true}

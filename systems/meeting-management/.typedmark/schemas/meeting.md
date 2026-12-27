@@ -1,11 +1,11 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 note_type: meeting
 label: Meeting
 description: One meeting, with its attendees, agenda, minutes, decisions, and actions.
 storage:
   folder_pattern: Meetings
-  note_name_pattern: "{meeting_date} - {title}"
+  note_name_pattern: "{meeting_date} - {title:safe}"
 inputs: [title, meeting_date, attendees]
 frontmatter:
   title: {type: text, not_blank: true}

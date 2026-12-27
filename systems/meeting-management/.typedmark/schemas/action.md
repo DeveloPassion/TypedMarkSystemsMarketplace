@@ -1,11 +1,11 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 note_type: action
 label: Action
 description: One thing that someone does after a meeting.
 storage:
   folder_pattern: Actions
-  note_name_pattern: "{title}"
+  note_name_pattern: "{title:safe}"
 inputs: [title, owner, due, meeting]
 frontmatter:
   title: {type: text, not_blank: true}

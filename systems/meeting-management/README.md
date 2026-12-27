@@ -1,16 +1,16 @@
 # Meeting Management
 
-A TypedMark `0.3.0` system for meetings: who attended, what was on the agenda,
+A TypedMark `0.4.0` system for meetings: who attended, what was on the agenda,
 what was said, what was decided, and who does what next.
 
 ## Note types
 
 | Type | Stored as | Fields | Sections |
 | --- | --- | --- | --- |
-| meeting | `Meetings/{meeting_date} - {title}` | `title`, `meeting_date`, `status`, `attendees`, `decisions`, `actions` | Agenda, Minutes |
-| person | `People/{title}` | `title` (the name), `role`, `organization`, `email` | |
-| decision | `Decisions/{title}` | `title`, `decided_on`, `status`, `meeting` | Context, Decision |
-| action | `Actions/{title}` | `title`, `status`, `owner`, `due`, `meeting` | |
+| meeting | `Meetings/{meeting_date} - {title:safe}` | `title`, `meeting_date`, `status`, `attendees`, `decisions`, `actions` | Agenda, Minutes |
+| person | `People/{title:safe}` | `title` (the name), `role`, `organization`, `email` | |
+| decision | `Decisions/{title:safe}` | `title`, `decided_on`, `status`, `meeting` | Context, Decision |
+| action | `Actions/{title:safe}` | `title`, `status`, `owner`, `due`, `meeting` | |
 
 A meeting has at least one attendee. A decision or an action belongs to exactly
 one meeting. `role`, `organization`, `email`, `owner`, and `due` can stay empty.
@@ -21,11 +21,25 @@ Status values:
 - decision: `proposed`, `accepted`, `superseded`
 - action: `open`, `waiting`, `done`, `dropped`
 
+A title can have characters that a file name cannot have, such as `/`, `:`, or `?`.
+The file then gets a safe name, and the note keeps its title: the action
+`Call Ana: part two` is stored in `Actions/Call Ana - part two.md`.
+
 ## Links in both directions
 
 A meeting lists its decisions and actions, and each of them names its meeting.
-When you add one, write both links. Validation reports a link that exists on one
-side only as an `inverse_mismatch` warning.
+When you add one in an editor, write both links. Validation reports a link that
+exists on one side only as an `inverse_mismatch` warning.
+
+The tooling writes both links. This creates an action, and adds it to its meeting:
+
+```sh
+SCHEMAS=TypedMarkSpecification/schema/json-schema
+bun TypedMark/src/cli.ts create my-meetings action --set title='"Call Ana: part two"' --set meeting='"[[2026-01-19 - Website design review]]"' --schemas $SCHEMAS --write
+```
+
+Without `--write`, the command only shows what it will change. A value has the form
+of YAML, so a text with a colon, and a link, need the double quotes.
 
 ## Views
 

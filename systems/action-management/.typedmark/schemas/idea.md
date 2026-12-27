@@ -1,11 +1,11 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 note_type: idea
 label: Idea
 description: Something that you could do, before you decide.
 storage:
   folder_pattern: Ideas
-  note_name_pattern: "{title}"
+  note_name_pattern: "{title:safe}"
 inputs: [title, captured_on]
 frontmatter:
   title: {type: text, not_blank: true}

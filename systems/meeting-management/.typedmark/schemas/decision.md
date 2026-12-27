@@ -1,11 +1,11 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 note_type: decision
 label: Decision
 description: One decision, with its context and the meeting that made it.
 storage:
   folder_pattern: Decisions
-  note_name_pattern: "{title}"
+  note_name_pattern: "{title:safe}"
 inputs: [title, decided_on, meeting]
 frontmatter:
   title: {type: text, not_blank: true}

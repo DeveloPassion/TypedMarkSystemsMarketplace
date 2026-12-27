@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 history:
   - version: 0.1.0
     changes:
@@ -40,6 +40,13 @@ history:
     changes: []
   - version: 0.3.0
     changes: []
+  - version: 0.4.0
+    changes:
+      - {op: change_storage, note_type: idea}
+      - {op: change_storage, note_type: goal}
+      - {op: change_storage, note_type: plan}
+      - {op: change_storage, note_type: project}
+      - {op: change_storage, note_type: task}
 ---
 
 The first release of the system.

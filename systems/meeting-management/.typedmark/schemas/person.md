@@ -1,11 +1,11 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 note_type: person
 label: Person
 description: Someone who attends meetings or owns actions.
 storage:
   folder_pattern: People
-  note_name_pattern: "{title}"
+  note_name_pattern: "{title:safe}"
 inputs: [title, role, organization, email]
 frontmatter:
   title: {type: text, not_blank: true, label: Name}

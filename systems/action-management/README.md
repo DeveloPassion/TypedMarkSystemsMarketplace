@@ -1,6 +1,6 @@
 # Action Management
 
-A TypedMark `0.3.0` system for getting things done: capture an idea, decide what
+A TypedMark `0.4.0` system for getting things done: capture an idea, decide what
 it becomes, split the work, and see what is left.
 
 A plan is the route to a goal: it says which projects you need, in which order,
@@ -10,11 +10,11 @@ and why. A project is one piece of that work, and it ends.
 
 | Type | What it is | Stored as | Sections |
 | --- | --- | --- | --- |
-| idea | Something that you could do, before you decide | `Ideas/{title}` | |
-| goal | A result that you want | `Goals/{title}` | Why, Done when |
-| plan | The route to a goal | `Plans/{title}` | Approach, Steps |
-| project | A piece of work with a clear end, made of tasks | `Projects/{title}` | Outcome, Notes |
-| task | One thing to do | `Tasks/{title}` | |
+| idea | Something that you could do, before you decide | `Ideas/{title:safe}` | |
+| goal | A result that you want | `Goals/{title:safe}` | Why, Done when |
+| plan | The route to a goal | `Plans/{title:safe}` | Approach, Steps |
+| project | A piece of work with a clear end, made of tasks | `Projects/{title:safe}` | Outcome, Notes |
+| task | One thing to do | `Tasks/{title:safe}` | |
 
 You do not need all five. A list of tasks is a good start. Add a project when
 some tasks belong together, a goal when you want to remember why, and a plan
@@ -31,7 +31,7 @@ Goals, plans, projects, and tasks have the same five fields.
 
 | Field | What it holds |
 | --- | --- |
-| `title` | The name of the note, and of its file |
+| `title` | The name of the note. It gives the name of the file |
 | `status` | See below |
 | `parent` | A link to the note that this one is part of |
 | `due` | The last day for it |
@@ -53,9 +53,11 @@ the task views show each task by its own status.
 
 ## Titles
 
-The title is also the name of the file. So a title has no `/`, `:`, `?`, or other
-character that a file name cannot have, and two notes of one type cannot have
-the same title.
+The title also gives the name of the file. A title can have characters that a file
+name cannot have, such as `/`, `:`, or `?`. The file then gets a safe name, and
+the note keeps its title: a task with the title `Call Ana: part two` is stored in
+`Tasks/Call Ana - part two.md`. Two notes of one type cannot have the same file
+name.
 
 To change a title, use the `edit` command. It renames the file and updates the
 links to it. [Install](#install) shows how to get the tooling:
@@ -136,6 +138,17 @@ Each step is a Markdown file that you create or change in your editor.
    `completed_on: 2027-04-02`.
 
 The files in `.typedmark/templates/` have every field and section of a new note.
+
+The tooling can also create a note. Without `--write`, it shows the note, and
+the values that you can still give:
+
+```sh
+SCHEMAS=TypedMarkSpecification/schema/json-schema
+bun TypedMark/src/cli.ts create my-actions task --set title='"Call Ana: part two"' --schemas $SCHEMAS --write
+```
+
+A value has the form of YAML, so a text with a colon, and a link, need the double
+quotes.
 
 ## Views
 

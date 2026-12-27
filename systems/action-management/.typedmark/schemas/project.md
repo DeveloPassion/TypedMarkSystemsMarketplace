@@ -1,11 +1,11 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 note_type: project
 label: Project
 description: A piece of work with a clear end, made of tasks.
 storage:
   folder_pattern: Projects
-  note_name_pattern: "{title}"
+  note_name_pattern: "{title:safe}"
 inputs: [title, parent, due]
 frontmatter:
   title: {type: text, not_blank: true}
