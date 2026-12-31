@@ -75,8 +75,12 @@ one decision, and two actions. Delete these notes when you no longer need them.
 
 ## Update from an earlier version
 
-You have a collection of version 0.4.0, and want 0.5.0. Get the release that you
-started from in a folder of its own, and the newest state of the three clones:
+`composition` in `my-meetings/typedmark.md` has the version that your collection has now.
+These commands go from 0.4.0 to 0.5.0. For an earlier version, write it in the place
+of `0.4.0`.
+
+You need the three clones of [Install](#install). Get their newest state, and the
+release that you have now in a folder of its own:
 
 ```sh
 git clone --depth 1 --branch meeting-management-0.4.0 https://github.com/DeveloPassion/TypedMarkSystemsMarketplace meeting-management-0.4.0
@@ -84,8 +88,20 @@ for clone in TypedMarkSystemsMarketplace TypedMarkSpecification TypedMark; do gi
 (cd TypedMark && bun install --frozen-lockfile)
 ```
 
-Raise the collection to specification `0.5.0` first, then update the system. Without
-`--write`, each command only shows what it will change:
+First see what `upgrade` changes. Without `--write`, it writes nothing:
+
+```sh
+SCHEMAS=TypedMarkSpecification/schema/json-schema
+bun TypedMark/src/cli.ts validate my-meetings --schemas $SCHEMAS
+bun TypedMark/src/cli.ts upgrade my-meetings --schemas $SCHEMAS
+```
+
+Correct the errors that `validate` lists, for example a link to a note that you
+deleted: `update` stops when there is one. A link with the extension, such as
+`[[Name.md]]`, can reach another note after the upgrade. `links` in the plan lists
+each of them, and only when you run `upgrade` before `update`.
+
+Then raise the collection to specification `0.5.0`, and update the system:
 
 ```sh
 SCHEMAS=TypedMarkSpecification/schema/json-schema
@@ -94,13 +110,17 @@ bun TypedMark/src/cli.ts update my-meetings --from meeting-management-0.4.0/syst
 bun TypedMark/src/cli.ts validate my-meetings --schemas $SCHEMAS
 ```
 
-Version 0.5.0 changes no note type, field, or view, and the commands change no note. A
-link with the extension, such as `[[Name.md]]`, can reach another note than before. The
-plan of `upgrade` lists these links under `links`. It shows them only when you run it
-before `update`.
+From 0.4.0, no note type, field, or view changes, and the commands change no note. From
+an earlier version, a file gets a safe name when its title has a character such as `#`
+or `[`, and the links to it follow. `moves` in the plan of `update` lists these files.
 
-When the collection also has Action Management, `update` needs the release of that
-system that the collection has now: add `--source` with its folder.
+Your own changes stay. When you and the release changed the same file, `update` stops
+and names it. Add `--keep` with this file for yours, or `--take` for the one of the
+release.
+
+When the collection also has Action Management, add `--source` with the folder of the
+release of that system that the collection has now, for example
+`--source action-management-0.4.0/systems/action-management`.
 
 ## In French
 
