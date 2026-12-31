@@ -60,6 +60,30 @@ jobs:
           bun TypedMark/src/cli.ts validate "Marketplace/systems/$SYSTEM" --schemas "$SCHEMAS" --mode system_definition | tee definition.json
           jq -e '.valid and .evaluation == "complete" and .results == []' definition.json
 
+      # A collection can hold several versions, so the validator accepts an artifact that a raise forgot.
+      - name: Check that every file has the version of the system
+        run: |
+          versions=$(grep -rhE '^ *specification_version:' "Marketplace/systems/$SYSTEM" --include='*.md' | sed 's/.*: *//' | sort -u)
+          echo "$versions"
+          test "$(echo "$versions" | wc -l)" -eq 1
+
+      # People update from every earlier release, so none of them can miss in history.md.
+      - name: Update a collection of each earlier release
+        run: |
+          git -C Marketplace fetch --quiet --depth 1 origin "refs/tags/$SYSTEM-*:refs/tags/$SYSTEM-*"
+          current=$(sed -nE 's/^version: *//p' "Marketplace/systems/$SYSTEM/typedmark.md" | tr -d '\r')
+          for tag in $(git -C Marketplace tag --list "$SYSTEM-*"); do
+            [ "$tag" = "$SYSTEM-$current" ] && continue
+            echo "$tag"
+            mkdir -p "releases/$tag"
+            git -C Marketplace archive "$tag" "systems/$SYSTEM" | tar -x -C "releases/$tag"
+            bun TypedMark/src/cli.ts instantiate "releases/$tag/systems/$SYSTEM" "old/$tag" --name "ci-old" --schemas "$SCHEMAS" > /dev/null
+            bun TypedMark/src/cli.ts upgrade "old/$tag" --schemas "$SCHEMAS" --write > upgrade.json || { cat upgrade.json; exit 1; }
+            bun TypedMark/src/cli.ts update "old/$tag" --from "releases/$tag/systems/$SYSTEM" --to "Marketplace/systems/$SYSTEM" --schemas "$SCHEMAS" --write > update.json || { cat update.json; exit 1; }
+            bun TypedMark/src/cli.ts validate "old/$tag" --schemas "$SCHEMAS" --mode instantiated_collection > updated.json
+            jq -e '.valid and .evaluation == "complete" and .results == []' updated.json
+          done
+
       - name: Instantiate, remove the source, and validate offline
         run: |
           bun TypedMark/src/cli.ts instantiate "Marketplace/systems/$SYSTEM" instance --name "ci-$SYSTEM" --schemas "$SCHEMAS"
