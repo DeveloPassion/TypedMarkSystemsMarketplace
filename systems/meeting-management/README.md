@@ -99,7 +99,7 @@ bun TypedMark/src/cli.ts upgrade my-meetings --schemas $SCHEMAS
 Correct the errors that `validate` lists, for example a link to a note that you
 deleted: `update` stops when there is one. A link with the extension, such as
 `[[Name.md]]`, can reach another note after the upgrade. `links` in the plan lists
-each of them, and only when you run `upgrade` before `update`.
+each of them.
 
 Then raise the collection to specification `0.5.0`, and update the system:
 
