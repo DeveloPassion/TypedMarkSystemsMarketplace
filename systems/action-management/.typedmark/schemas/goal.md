@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 note_type: goal
 label: Goal
 description: A result that you want, and how you will know that you have it.

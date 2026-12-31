@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 translation: meeting-management-fr
 locale: fr
 description: French labels and descriptions of the meeting management system.

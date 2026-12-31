@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 history:
   - version: 0.1.0
     changes:
@@ -39,6 +39,8 @@ history:
       - {op: change_storage, note_type: person}
       - {op: change_storage, note_type: decision}
       - {op: change_storage, note_type: action}
+  - version: 0.5.0
+    changes: []
 ---
 
 The first release of the system.

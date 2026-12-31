@@ -1,6 +1,6 @@
 # Meeting Management
 
-A TypedMark `0.4.0` system for meetings: who attended, what was on the agenda,
+A TypedMark `0.5.0` system for meetings: who attended, what was on the agenda,
 what was said, what was decided, and who does what next.
 
 ## Note types
@@ -72,6 +72,35 @@ does not need this repository any more.
 
 The collection starts with a short invented story: two people, two meetings,
 one decision, and two actions. Delete these notes when you no longer need them.
+
+## Update from an earlier version
+
+You have a collection of version 0.4.0, and want 0.5.0. Get the release that you
+started from in a folder of its own, and the newest state of the three clones:
+
+```sh
+git clone --depth 1 --branch meeting-management-0.4.0 https://github.com/DeveloPassion/TypedMarkSystemsMarketplace meeting-management-0.4.0
+for clone in TypedMarkSystemsMarketplace TypedMarkSpecification TypedMark; do git -C $clone pull; done
+(cd TypedMark && bun install --frozen-lockfile)
+```
+
+Raise the collection to specification `0.5.0` first, then update the system. Without
+`--write`, each command only shows what it will change:
+
+```sh
+SCHEMAS=TypedMarkSpecification/schema/json-schema
+bun TypedMark/src/cli.ts upgrade my-meetings --schemas $SCHEMAS --write
+bun TypedMark/src/cli.ts update my-meetings --from meeting-management-0.4.0/systems/meeting-management --to TypedMarkSystemsMarketplace/systems/meeting-management --schemas $SCHEMAS --write
+bun TypedMark/src/cli.ts validate my-meetings --schemas $SCHEMAS
+```
+
+Version 0.5.0 changes no note type, field, or view, and the commands change no note. A
+link with the extension, such as `[[Name.md]]`, can reach another note than before. The
+plan of `upgrade` lists these links under `links`. It shows them only when you run it
+before `update`.
+
+When the collection also has Action Management, `update` needs the release of that
+system that the collection has now: add `--source` with its folder.
 
 ## In French
 

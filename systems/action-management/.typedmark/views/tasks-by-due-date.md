@@ -1,10 +1,10 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 view: tasks-by-due-date
 label: Tasks by due date
 description: Every open task on the day it is due. Tasks without a date wait in the backlog.
 query:
-  specification_version: 0.4.0
+  specification_version: 0.5.0
   note_types: [task]
   where:
     kind: any

@@ -1,10 +1,10 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 view: tasks-by-status
 label: Tasks by status
 description: Every task on a board, the nearest due date first.
 query:
-  specification_version: 0.4.0
+  specification_version: 0.5.0
   note_types: [task]
   select:
     - {kind: field, field: title, as: title}

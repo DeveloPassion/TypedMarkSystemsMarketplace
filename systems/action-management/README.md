@@ -1,6 +1,6 @@
 # Action Management
 
-A TypedMark `0.4.0` system for getting things done: capture an idea, decide what
+A TypedMark `0.5.0` system for getting things done: capture an idea, decide what
 it becomes, split the work, and see what is left.
 
 A plan is the route to a goal: it says which projects you need, in which order,
@@ -182,6 +182,35 @@ does not need this repository any more.
 The collection starts with a short invented story: an idea that became a goal,
 with one plan, two projects, and their tasks. Delete these notes when you no
 longer need them.
+
+## Update from an earlier version
+
+You have a collection of version 0.4.0, and want 0.5.0. Get the release that you
+started from in a folder of its own, and the newest state of the three clones:
+
+```sh
+git clone --depth 1 --branch action-management-0.4.0 https://github.com/DeveloPassion/TypedMarkSystemsMarketplace action-management-0.4.0
+for clone in TypedMarkSystemsMarketplace TypedMarkSpecification TypedMark; do git -C $clone pull; done
+(cd TypedMark && bun install --frozen-lockfile)
+```
+
+Raise the collection to specification `0.5.0` first, then update the system. Without
+`--write`, each command only shows what it will change:
+
+```sh
+SCHEMAS=TypedMarkSpecification/schema/json-schema
+bun TypedMark/src/cli.ts upgrade my-actions --schemas $SCHEMAS --write
+bun TypedMark/src/cli.ts update my-actions --from action-management-0.4.0/systems/action-management --to TypedMarkSystemsMarketplace/systems/action-management --schemas $SCHEMAS --write
+bun TypedMark/src/cli.ts validate my-actions --schemas $SCHEMAS
+```
+
+Version 0.5.0 changes no note type, field, or view, and the commands change no note. A
+link with the extension, such as `[[Name.md]]`, can reach another note than before. The
+plan of `upgrade` lists these links under `links`. It shows them only when you run it
+before `update`.
+
+When the collection also has Meeting Management, `update` needs the release of that
+system that the collection has now: add `--source` with its folder.
 
 ## In French
 
