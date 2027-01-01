@@ -6,38 +6,38 @@ const root: SystemSource = { slug: 'root', label: 'Say "hi" $(now)', repository:
 
 describe('commands', () => {
     test('a system at the root of its repository is the clone itself', () => {
-        expect(installCommands(root, '0.1.0', undefined)).toContain('instantiate _system-root my-root --name my-root')
+        expect(installCommands(root, undefined)).toContain('instantiate _system-root my-root --name my-root')
     })
     test('the view is printed only when the system has one', () => {
-        expect(installCommands(meetings, '0.1.0', 'by-date')).toContain('view my-meetings by-date')
-        expect(installCommands(meetings, '0.1.0', undefined)).not.toContain(' view ')
+        expect(installCommands(meetings, 'by-date')).toContain('view my-meetings by-date')
+        expect(installCommands(meetings, undefined)).not.toContain(' view ')
     })
     test('sources keep the order of the selection, because a later one wins', () => {
-        const text = combineCommands([root, meetings], '0.1.0', 'mine')
+        const text = combineCommands([root, meetings], 'mine')
         expect(text).toContain('--source _system-root --source _system-meetings/systems/m')
-        expect(combineCommands([meetings, root], '0.1.0', 'mine')).toContain('--source _system-meetings/systems/m --source _system-root')
+        expect(combineCommands([meetings, root], 'mine')).toContain('--source _system-meetings/systems/m --source _system-root')
     })
     test('a label cannot leave its quotes', () => {
-        expect(combineCommands([root, meetings], '0.1.0', 'mine')).toContain('--description "Combines: Say hi (now), Meetings"')
+        expect(combineCommands([root, meetings], 'mine')).toContain('--description "Combines: Say hi (now), Meetings"')
     })
     test('a curly quote ends a string in PowerShell, so it is left out', () => {
         const label = 'Notes\u201d; Write-Output INJECTED; echo \u201cx'
-        expect(combineCommands([{ ...root, label }, meetings], '0.1.0', 'mine')).toContain('"Combines: Notes Write-Output INJECTED echo x, Meetings"')
+        expect(combineCommands([{ ...root, label }, meetings], 'mine')).toContain('"Combines: Notes Write-Output INJECTED echo x, Meetings"')
     })
     test('fetches the tag, not a branch with the same name', () => {
-        expect(installCommands(meetings, '0.1.0', undefined)).toContain('fetch --quiet --depth 1 https://example.com/m refs/tags/m-1.0.0')
+        expect(installCommands(meetings, undefined)).toContain('fetch --quiet --depth 1 https://example.com/m refs/tags/m-1.0.0')
     })
     test('no clone has a name that a collection can have', () => {
-        const folders = [...combineCommands([root, meetings], '0.1.0', 'mine').matchAll(/^git (?:clone|init) .*?(\S+)$/gmu)].map(([, folder = '']) => folder)
-        expect(folders).toHaveLength(4)
+        const folders = [...combineCommands([root, meetings], 'mine').matchAll(/^git (?:clone|init) .*?(\S+)$/gmu)].map(([, folder = '']) => folder)
+        expect(folders).toHaveLength(3)
         expect(folders.filter(validName)).toEqual([])
     })
     test('a path with a space is quoted', () => {
-        expect(installCommands({ ...meetings, path: 'my systems/m' }, '0.1.0', undefined)).toContain('"_system-meetings/my systems/m"')
+        expect(installCommands({ ...meetings, path: 'my systems/m' }, undefined)).toContain('"_system-meetings/my systems/m"')
     })
     test('refuses one system and a bad name', () => {
-        expect(() => combineCommands([root], '0.1.0', 'mine')).toThrow()
-        expect(() => combineCommands([root, meetings], '0.1.0', 'a; rm -rf b')).toThrow()
+        expect(() => combineCommands([root], 'mine')).toThrow()
+        expect(() => combineCommands([root, meetings], 'a; rm -rf b')).toThrow()
     })
     test.each([['my-notes', true], ['a.b_c', true], ['', false], ['-x', false], ['My', false], ['a/b', false], ['..', false], ['a.', false]])(
         'the name %p is valid: %p',
@@ -50,12 +50,12 @@ describe('commands', () => {
 describe('the tooling', () => {
     test('is a release, because its main branch changes', () => {
         const clone = /^git clone --depth 1 --branch \d+\.\d+\.\d+ https:\/\/github\.com\/DeveloPassion\/TypedMark _tooling$/mu
-        expect(installCommands(meetings, '0.1.0', undefined)).toMatch(clone)
-        expect(combineCommands([root, meetings], '0.1.0', 'mine')).toMatch(clone)
+        expect(installCommands(meetings, undefined)).toMatch(clone)
+        expect(combineCommands([root, meetings], 'mine')).toMatch(clone)
     })
     test('CONTRIBUTING.md shows the same commands', async () => {
         const guide = await Bun.file(new URL('../../../CONTRIBUTING.md', import.meta.url)).text()
         const shown = guide.split(/\r?\n/u).map((line) => line.trim())
-        for (const line of checkCommands('0.5.0').split('\n')) expect(shown).toContain(line)
+        for (const line of checkCommands().split('\n')) expect(shown).toContain(line)
     })
 })

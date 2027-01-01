@@ -7,7 +7,6 @@ import { combineCommands } from '../lib/commands.ts'
 
 const text = COPY.combine
 const name = 'my-notes'
-const specification = SYSTEMS.map((system) => system.specification).sort(new Intl.Collator('en', { numeric: true }).compare).at(-1) ?? '0.1.0'
 const sources = SYSTEMS.map(({ slug, label, repository, ref, path }) => ({ slug, label, repository, ref, path }))
 ---
 
@@ -17,7 +16,7 @@ const sources = SYSTEMS.map(({ slug, label, repository, ref, path }) => ({ slug,
         <p class="lead">{text.lead}</p>
     </div>
     <section class="section section-tight">
-        <div class="wrap combine" data-combine data-specification={specification} data-systems={JSON.stringify(sources)} data-moved={text.moved} data-name-error={text.nameError}>
+        <div class="wrap combine" data-combine data-systems={JSON.stringify(sources)} data-moved={text.moved} data-name-error={text.nameError}>
             <form data-needs-js>
                 <fieldset>
                     <legend class="display">{text.chooseTitle}</legend>
@@ -44,7 +43,7 @@ const sources = SYSTEMS.map(({ slug, label, repository, ref, path }) => ({ slug,
                 <h2 class="display">{text.commandsTitle}</h2>
                 <noscript><p class="note">{text.noScript}</p></noscript>
                 <div role="status" data-need data-text={text.needTwo}></div>
-                {SYSTEMS.length > 1 && <Commands id="combine-commands" label={text.commandsTitle} text={TOGETHER.length > 1 ? combineCommands(TOGETHER, specification, name) : ''} />}
+                {SYSTEMS.length > 1 && <Commands id="combine-commands" label={text.commandsTitle} text={TOGETHER.length > 1 ? combineCommands(TOGETHER, name) : ''} />}
             </div>
         </div>
     </section>

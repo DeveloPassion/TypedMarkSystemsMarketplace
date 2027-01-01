@@ -19,10 +19,9 @@ Then:
 1. Validate your system folder:
 
    ```sh
-   git clone --depth 1 --branch 0.24.0 https://github.com/DeveloPassion/TypedMark _tooling
-   git clone --depth 1 --branch 0.5.0 https://github.com/DeveloPassion/TypedMarkSpecification _specification
+   git clone --depth 1 --branch 0.25.0 https://github.com/DeveloPassion/TypedMark _tooling
    bun install --cwd _tooling --frozen-lockfile
-   bun _tooling/src/cli.ts validate my-system --schemas _specification/schema/json-schema --mode system_definition
+   bun _tooling/src/cli.ts validate my-system --mode system_definition
    ```
 
 2. Push a tag to your repository, for example `my-system-1.0.0`.

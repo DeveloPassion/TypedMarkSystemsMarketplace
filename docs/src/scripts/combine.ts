@@ -34,7 +34,7 @@ if (root && list && output && name) {
         // Old commands never stay beside a new selection.
         const ready = good && chosen.length >= 2
         if (commands) commands.hidden = !ready
-        output.textContent = ready ? combineCommands(chosen, root.dataset['specification'] ?? '', name.value) : ''
+        output.textContent = ready ? combineCommands(chosen, name.value) : ''
         if (copied) copied.textContent = ''
         for (const [index, item] of items().entries()) {
             // `aria-disabled` keeps the focus on the button at the end of the list.

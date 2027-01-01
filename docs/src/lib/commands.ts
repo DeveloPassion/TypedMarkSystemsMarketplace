@@ -5,11 +5,9 @@
 
 export const TOOLING_REPOSITORY = 'https://github.com/DeveloPassion/TypedMark'
 // A tag: the main branch of the tooling changes, and the commands must keep working.
-const TOOLING_RELEASE = '0.24.0'
-export const SPECIFICATION_REPOSITORY = 'https://github.com/DeveloPassion/TypedMarkSpecification'
+const TOOLING_RELEASE = '0.25.0'
 // The clones start with `_`: the name of a collection cannot, so it never meets one of them.
 const CLI = 'bun _tooling/src/cli.ts'
-const SCHEMAS = '_specification/schema/json-schema'
 
 export interface SystemSource {
     readonly slug: string
@@ -31,9 +29,9 @@ const cloneFolder = (system: SystemSource): string => `_system-${system.slug}`
 const systemFolder = (system: SystemSource): string =>
     quote(system.path === '' ? cloneFolder(system) : `${cloneFolder(system)}/${system.path}`)
 
-const tools = (specification: string): string[] => [
+/** The schemas of the specification come with the tooling. */
+const TOOLS: readonly string[] = [
     `git clone --depth 1 --branch ${TOOLING_RELEASE} ${TOOLING_REPOSITORY} _tooling`,
-    `git clone --depth 1 --branch ${specification} ${SPECIFICATION_REPOSITORY} _specification`,
     'bun install --cwd _tooling --frozen-lockfile'
 ]
 
@@ -44,39 +42,39 @@ const fetchSystem = (system: SystemSource): string[] => [
     `git -C ${cloneFolder(system)} checkout --quiet FETCH_HEAD`
 ]
 
-const setup = (systems: readonly SystemSource[], specification: string): string[] => [...tools(specification), ...systems.flatMap(fetchSystem)]
+const setup = (systems: readonly SystemSource[]): string[] => [...TOOLS, ...systems.flatMap(fetchSystem)]
 
-const validate = (name: string): string => `${CLI} validate ${name} --schemas ${SCHEMAS}`
+const validate = (name: string): string => `${CLI} validate ${name}`
 
 /** Creates a collection from one system, validates it and prints a view. */
-export function installCommands(system: SystemSource, specification: string, view: string | undefined): string {
+export function installCommands(system: SystemSource, view: string | undefined): string {
     const name = `my-${system.slug}`
     return [
-        ...setup([system], specification),
-        `${CLI} instantiate ${systemFolder(system)} ${name} --name ${name} --schemas ${SCHEMAS}`,
+        ...setup([system]),
+        `${CLI} instantiate ${systemFolder(system)} ${name} --name ${name}`,
         validate(name),
-        ...(view === undefined ? [] : [`${CLI} view ${name} ${view} --schemas ${SCHEMAS}`])
+        ...(view === undefined ? [] : [`${CLI} view ${name} ${view}`])
     ].join('\n')
 }
 
 /** Creates one collection from several systems, in order: a later system wins. */
-export function combineCommands(systems: readonly SystemSource[], specification: string, name: string): string {
+export function combineCommands(systems: readonly SystemSource[], name: string): string {
     if (systems.length < 2) throw new Error('A combination needs at least two systems')
     if (!validName(name)) throw new Error(`Not a collection name: ${name}`)
     // Only letters, digits and plain signs: PowerShell also ends a string at a curly quote.
     const labels = systems.map((system) => system.label.replace(/[^\p{L}\p{N} .,()-]/gu, '')).join(', ')
     const sources = systems.map((system) => `--source ${systemFolder(system)}`).join(' ')
     return [
-        ...setup(systems, specification),
-        `${CLI} compose ${name} --name ${name} --description "Combines: ${labels}" ${sources} --schemas ${SCHEMAS}`,
+        ...setup(systems),
+        `${CLI} compose ${name} --name ${name} --description "Combines: ${labels}" ${sources}`,
         validate(name)
     ].join('\n')
 }
 
 /** The check of a system folder, for the page about proposals. */
-export function checkCommands(specification: string): string {
+export function checkCommands(): string {
     return [
-        ...tools(specification),
-        `${CLI} validate my-system --schemas ${SCHEMAS} --mode system_definition`
+        ...TOOLS,
+        `${CLI} validate my-system --mode system_definition`
     ].join('\n')
 }

@@ -26,10 +26,10 @@ async function runAll(commands: string, created: string): Promise<void> {
 }
 
 test.concurrent.each(systems)('the install commands of $name', async (system) => {
-    await runAll(installCommands(system, system.specification, system.views[0]?.id), `my-${system.slug}`)
+    await runAll(installCommands(system, system.views[0]?.id), `my-${system.slug}`)
 })
 
 const start = systems.filter(({ slug }) => (together as readonly string[]).includes(slug))
 test.concurrent.skipIf(start.length < 2)('the commands that the Combine page starts with', async () => {
-    await runAll(combineCommands(start, systems[0]?.specification ?? '', 'my-notes'), 'my-notes')
+    await runAll(combineCommands(start, 'my-notes'), 'my-notes')
 })
