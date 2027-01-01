@@ -19,7 +19,7 @@ Then:
 1. Validate your system folder:
 
    ```sh
-   git clone --depth 1 --branch 0.25.0 https://github.com/DeveloPassion/TypedMark _tooling
+   git clone --depth 1 --branch 0.26.1 https://github.com/DeveloPassion/TypedMark _tooling
    bun install --cwd _tooling --frozen-lockfile
    bun _tooling/src/cli.ts validate my-system --mode system_definition
    ```
