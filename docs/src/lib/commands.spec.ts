@@ -28,8 +28,8 @@ describe('commands', () => {
         expect(installCommands(meetings, undefined)).toContain('fetch --quiet --depth 1 https://example.com/m refs/tags/m-1.0.0')
     })
     test('no clone has a name that a collection can have', () => {
-        const folders = [...combineCommands([root, meetings], 'mine').matchAll(/^git (?:clone|init) .*?(\S+)$/gmu)].map(([, folder = '']) => folder)
-        expect(folders).toHaveLength(3)
+        const folders = [...combineCommands([root, meetings], 'mine').matchAll(/^git init .*?(\S+)$/gmu)].map(([, folder = '']) => folder)
+        expect(folders).toHaveLength(2)
         expect(folders.filter(validName)).toEqual([])
     })
     test('a path with a space is quoted', () => {
@@ -48,10 +48,10 @@ describe('commands', () => {
 })
 
 describe('the tooling', () => {
-    test('is a release, because its main branch changes', () => {
-        const clone = /^git clone --depth 1 --branch \d+\.\d+\.\d+ https:\/\/github\.com\/DeveloPassion\/TypedMark _tooling$/mu
-        expect(installCommands(meetings, undefined)).toMatch(clone)
-        expect(combineCommands([root, meetings], 'mine')).toMatch(clone)
+    test('is one version, because the newest one changes', () => {
+        const install = /^npm install -g typedmark@\d+\.\d+\.\d+$/mu
+        expect(installCommands(meetings, undefined)).toMatch(install)
+        expect(combineCommands([root, meetings], 'mine')).toMatch(install)
     })
     test('CONTRIBUTING.md shows the same commands', async () => {
         const guide = await Bun.file(new URL('../../../CONTRIBUTING.md', import.meta.url)).text()

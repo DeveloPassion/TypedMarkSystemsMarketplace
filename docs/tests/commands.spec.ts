@@ -1,9 +1,9 @@
 // Runs the commands that the site shows, as a visitor does: a new folder, the
-// public repositories, one line after the other. Needs the network.
+// public repositories and npm, one line after the other. Needs the network.
 import { expect, test } from 'bun:test'
 import { existsSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { delimiter, join } from 'node:path'
 import together from '../.generated/combine.json'
 import systems from '../.generated/systems.json'
 import { combineCommands, installCommands } from '../src/lib/commands.ts'
@@ -13,9 +13,13 @@ const words = (line: string): string[] => [...line.matchAll(/"([^"]*)"|(\S+)/gu)
 
 async function runAll(commands: string, created: string): Promise<void> {
     const folder = mkdtempSync(join(tmpdir(), 'typedmark-commands-'))
+    // Each run installs the command for itself, so that two of them do not meet, and the computer stays as it is.
+    const prefix = join(folder, '_npm')
+    const bin = process.platform === 'win32' ? prefix : join(prefix, 'bin')
+    const env = { ...process.env, npm_config_prefix: prefix, PATH: `${bin}${delimiter}${process.env['PATH'] ?? ''}` }
     try {
         for (const line of commands.split('\n')) {
-            const child = Bun.spawn(words(line), { cwd: folder, stdout: 'pipe', stderr: 'pipe' })
+            const child = Bun.spawn(words(line), { cwd: folder, env, stdout: 'pipe', stderr: 'pipe' })
             const [out, error, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited])
             expect(code, `${line}\n${error}${out}`).toBe(0)
         }

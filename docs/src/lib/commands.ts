@@ -4,10 +4,9 @@
 // checked (`tools/catalog.ts`), or from a name that `validName` accepted.
 
 export const TOOLING_REPOSITORY = 'https://github.com/DeveloPassion/TypedMark'
-// A tag: the main branch of the tooling changes, and the commands must keep working.
-const TOOLING_RELEASE = '0.26.1'
-// The clones start with `_`: the name of a collection cannot, so it never meets one of them.
-const CLI = 'bun _tooling/src/cli.ts'
+// One version: the newest one changes, and the commands must keep working.
+const TOOLING_RELEASE = '0.26.2'
+const CLI = 'typedmark'
 
 export interface SystemSource {
     readonly slug: string
@@ -25,15 +24,13 @@ export function validName(name: string): boolean {
 
 const quote = (value: string): string => (/^[\w@./:-]+$/u.test(value) ? value : `"${value}"`)
 
+// The clones start with `_`: the name of a collection cannot, so it never meets one of them.
 const cloneFolder = (system: SystemSource): string => `_system-${system.slug}`
 const systemFolder = (system: SystemSource): string =>
     quote(system.path === '' ? cloneFolder(system) : `${cloneFolder(system)}/${system.path}`)
 
-/** The schemas of the specification come with the tooling. */
-const TOOLS: readonly string[] = [
-    `git clone --depth 1 --branch ${TOOLING_RELEASE} ${TOOLING_REPOSITORY} _tooling`,
-    'bun install --cwd _tooling --frozen-lockfile'
-]
+/** The schemas of the specification come with the command. */
+const INSTALL = `npm install -g typedmark@${TOOLING_RELEASE}`
 
 /** `git clone --branch` prefers a branch with the name of the tag; the checks of the catalog read the tag. */
 const fetchSystem = (system: SystemSource): string[] => [
@@ -42,7 +39,7 @@ const fetchSystem = (system: SystemSource): string[] => [
     `git -C ${cloneFolder(system)} checkout --quiet FETCH_HEAD`
 ]
 
-const setup = (systems: readonly SystemSource[]): string[] => [...TOOLS, ...systems.flatMap(fetchSystem)]
+const setup = (systems: readonly SystemSource[]): string[] => [INSTALL, ...systems.flatMap(fetchSystem)]
 
 const validate = (name: string): string => `${CLI} validate ${name}`
 
@@ -74,7 +71,7 @@ export function combineCommands(systems: readonly SystemSource[], name: string):
 /** The check of a system folder, for the page about proposals. */
 export function checkCommands(): string {
     return [
-        ...TOOLS,
+        INSTALL,
         `${CLI} validate my-system --mode system_definition`
     ].join('\n')
 }

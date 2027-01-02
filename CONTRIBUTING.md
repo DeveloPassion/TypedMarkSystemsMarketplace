@@ -16,12 +16,11 @@ it. The system needs:
 
 Then:
 
-1. Validate your system folder:
+1. Validate your system folder. You need [Node](https://nodejs.org) 22.11 or newer:
 
    ```sh
-   git clone --depth 1 --branch 0.26.1 https://github.com/DeveloPassion/TypedMark _tooling
-   bun install --cwd _tooling --frozen-lockfile
-   bun _tooling/src/cli.ts validate my-system --mode system_definition
+   npm install -g typedmark@0.26.2
+   typedmark validate my-system --mode system_definition
    ```
 
 2. Push a tag to your repository, for example `my-system-1.0.0`.

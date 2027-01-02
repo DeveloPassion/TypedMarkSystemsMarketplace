@@ -32,7 +32,7 @@ export const COPY = {
         how: [
             { title: 'Download', text: 'You get a ZIP file with folders and Markdown notes. Unzip it, and you are ready. There is nothing to install.' },
             { title: 'Write', text: 'Open the folder in any Markdown editor. Read the sample notes to see how it all fits together, then replace them with yours.' },
-            { title: 'Check', text: 'This part is optional. The TypedMark tooling runs on the command line and needs Git and Bun. It validates your notes, prints the views, and updates your collection to a new version of the system.' }
+            { title: 'Check', text: 'This part is optional. The TypedMark tooling runs on the command line and needs Git and Node 22.11 or newer. It validates your notes, prints the views, and updates your collection to a new version of the system.' }
         ],
         proposeTitle: 'Built your own system? Share it',
         proposeText: 'Your system stays in your own repository. The catalog only points to it.',
@@ -65,14 +65,14 @@ export const COPY = {
         notesTitle: 'Sample notes',
         notesLead: 'These notes come with the collection. Delete them when you no longer need them.',
         installTitle: 'Build it with the tooling',
-        installLead: 'You need Git and Bun. These commands create the same collection, validate it, and print a view.',
+        installLead: 'You need Git and Node 22.11 or newer. These commands create the same collection, validate it, and print a view.',
         releasesTitle: 'Releases',
         releaseSource: 'Source of {version}'
     },
     combine: {
         title: 'Combine systems',
         description: 'Select the TypedMark systems you want and get the commands that build one collection from them.',
-        lead: 'Select the systems, put them in order, then copy the commands and run them in a terminal. You need Git and Bun.',
+        lead: 'Select the systems, put them in order, then copy the commands and run them in a terminal. You need Git and Node 22.11 or newer.',
         chooseTitle: 'Systems',
         order: 'When two systems define the same thing, the one lower in the list wins, and the tooling reports each collision. Some differences have no winner, for example two different time zones. The tooling then writes nothing and lists the reasons.',
         moveUp: 'Move {system} up',
